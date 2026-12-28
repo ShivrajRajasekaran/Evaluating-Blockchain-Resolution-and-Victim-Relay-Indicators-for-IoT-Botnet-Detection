@@ -84,11 +84,13 @@ def guess_source(path: Path, default: str = K.SOURCE_OP_ZEEK) -> str:
 
 def dry_run(path: Path, source: str, cfg) -> int:
     """Ingest and detect in memory; report; persist nothing."""
-    from src.api.pipeline import ingest_observations
+    from src.api.pipeline import ingest_observations, resolve_device_scope
 
+    # Same device scope as run_pipeline, so a dry run scores the same devices.
+    scope = resolve_device_scope(cfg, names=(path.name,))
     obs, report = ingest_observations(path, source=source,
                                       scenario_id=f"dryrun-{path.stem}",
-                                      cfg=cfg)
+                                      cfg=cfg, device_ips=scope["device_ips"])
     result = DetectionEngine(cfg=cfg).detect_frame(obs)
     summary = result.summary()
 

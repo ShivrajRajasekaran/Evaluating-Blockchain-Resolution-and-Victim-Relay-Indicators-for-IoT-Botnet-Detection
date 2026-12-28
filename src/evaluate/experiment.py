@@ -42,6 +42,7 @@ import pandas as pd
 
 from src.config import load_config, provenance_note
 from src.evaluate import bootstrap as B
+from src.evaluate import metrics as M
 from src.evaluate import splits as S
 from src.evaluate import thresholds as T
 from src.models import registry as R
@@ -53,6 +54,89 @@ from src.schema.validate import trainable
 # reported too but moves with precision, which the budget already pins.
 HEADLINE_METRIC = "recall"
 SECONDARY_METRICS = ("f1", "precision")
+
+
+# ---------------------------------------------------------------------------
+# Scoring against the TRUE generating class (revision R1, review item P0-1)
+# ---------------------------------------------------------------------------
+# The Track B generator flips 2% of window labels (annotation error) and keeps
+# the true generating class in `original_label`. A benign window recorded as
+# malicious can never be detected at a 1% FPR budget, so recall against the
+# recorded (noisy) label has a ceiling below 1, and the incremental experiment's
+# headroom is the gap between the base set and that ceiling. These helpers
+# score the SAME models at the SAME validation-calibrated thresholds against the
+# true class, so both readings sit side by side. Thresholds are never
+# recalibrated on the true label: calibration stays on the recorded validation
+# labels, exactly as before.
+def true_binary(frame: pd.DataFrame, idx: np.ndarray | None = None
+                ) -> np.ndarray | None:
+    """0/1 view of ``original_label`` (the true class), or None.
+
+    None when any row's original_label is not a research class, which is the
+    case on real data (IoT-23 stores the verbatim dataset label there). Missing
+    is never defaulted to benign.
+    """
+    if K.ORIGINAL_LABEL not in frame.columns:
+        return None
+    lab = frame[K.ORIGINAL_LABEL]
+    if idx is not None:
+        lab = lab.iloc[idx]
+    known = set(K.BENIGN_CLASSES) | set(K.MALICIOUS_CLASSES)
+    vals = lab.astype(str).to_numpy()
+    if not all(v in known for v in vals):
+        return None
+    return np.array([K.binary_label_for(v) for v in vals], dtype=int)
+
+
+def label_noise_profile(y_noisy: np.ndarray, y_true: np.ndarray) -> dict:
+    """The recall ceiling the recorded-label noise imposes on one split.
+
+    ``ceiling_recall`` = 1 - (share of recorded positives that were generated
+    benign): the recall a detector that is perfect on the TRUE class, and
+    raises no false alarm, would score against the recorded labels.
+    """
+    y_noisy = np.asarray(y_noisy).astype(int)
+    y_true = np.asarray(y_true).astype(int)
+    pos = y_noisy == 1
+    n_pos = int(pos.sum())
+    n_pos_gen_benign = int((pos & (y_true == 0)).sum())
+    n_neg = int((y_noisy == 0).sum())
+    n_neg_gen_malicious = int(((y_noisy == 0) & (y_true == 1)).sum())
+    return {
+        "n_labelled_positive": n_pos,
+        "n_labelled_positive_generated_benign": n_pos_gen_benign,
+        "n_labelled_positive_generated_malicious": n_pos - n_pos_gen_benign,
+        "n_labelled_negative": n_neg,
+        "n_labelled_negative_generated_malicious": n_neg_gen_malicious,
+        "n_true_positive_class": int((y_true == 1).sum()),
+        "n_true_negative_class": int((y_true == 0).sum()),
+        "ceiling_recall": (round(1.0 - n_pos_gen_benign / n_pos, 6)
+                           if n_pos else None),
+        "ceiling_tp_windows": n_pos - n_pos_gen_benign,
+    }
+
+
+def _true_label_scoring(y_noisy, y_true, s_test, threshold) -> dict:
+    """Metrics against the true class at an already-calibrated threshold."""
+    m = M.score_at_threshold(y_true, s_test, threshold)
+    pred = np.asarray(s_test, float) >= threshold
+    y_noisy = np.asarray(y_noisy).astype(int)
+    y_true = np.asarray(y_true).astype(int)
+    return {
+        "recall": m["recall"], "precision": m["precision"], "fpr": m["fpr"],
+        "f1": m["f1"], "tp": m["tp"], "fp": m["fp"], "fn": m["fn"],
+        "tn": m["tn"], "n_positive": m["n_positive"],
+        "n_negative": m["n_negative"],
+        # the four ways a flagged window can sit across the two labelings
+        "flagged_noisy_pos_true_pos": int((pred & (y_noisy == 1)
+                                           & (y_true == 1)).sum()),
+        "flagged_noisy_pos_true_neg": int((pred & (y_noisy == 1)
+                                           & (y_true == 0)).sum()),
+        "flagged_noisy_neg_true_pos": int((pred & (y_noisy == 0)
+                                           & (y_true == 1)).sum()),
+        "flagged_noisy_neg_true_neg": int((pred & (y_noisy == 0)
+                                           & (y_true == 0)).sum()),
+    }
 
 
 def _fit_score_set(split: S.DataSplit, groups: list[str], model_name: str,
@@ -73,18 +157,24 @@ def _fit_score_set(split: S.DataSplit, groups: list[str], model_name: str,
 
     target = cfg.evaluation.target_fpr
     at_budget = T.evaluate_at_budget(yval, s_val, yte, s_test, target_fpr=target)
+    thr = at_budget["calibration"]["threshold"]
+    y_true_test = true_binary(split.frame, split.test_idx)
     return {
         "groups": list(groups),
         "features": feats,
         "n_features": len(feats),
-        "threshold": at_budget["calibration"]["threshold"],
+        "threshold": thr,
         "calibration": at_budget["calibration"],
         "test": at_budget["test"],
         "fpr_drift_test_minus_target": at_budget["fpr_drift_test_minus_target"],
+        # None on a frame without a true class (real data).
+        "test_true_label": (None if y_true_test is None else
+                            _true_label_scoring(yte, y_true_test, s_test, thr)),
         "_s_val": s_val,
         "_s_test": s_test,
         "_y_val": yval,
         "_y_test": yte,
+        "_y_test_true": y_true_test,
     }
 
 
@@ -147,8 +237,16 @@ def run_incremental(df: pd.DataFrame, *, cfg=None, seed: int = 42,
             "delta": per_metric,
             "added_groups": sorted(set(res["groups"]) - set(base["groups"])),
         }
+        # Same pairing, same thresholds, same devices and bootstrap seed, but
+        # scored against the TRUE generating class (revision R1).
+        if base["_y_test_true"] is not None:
+            comparisons[name]["delta_true_label"] = {
+                HEADLINE_METRIC: B.bootstrap_difference(
+                    base["_y_test_true"], res["_s_test"], base["_s_test"],
+                    g_test, metric=HEADLINE_METRIC, threshold=thr_pair,
+                    n_resamples=n_boot, unit=unit, seed=seed)}
 
-    return {
+    out = {
         "track": "B (mock)",
         "model": model_name,
         "seed": seed,
@@ -159,13 +257,39 @@ def run_incremental(df: pd.DataFrame, *, cfg=None, seed: int = 42,
             name: {"n_features": r["n_features"],
                    "threshold": r["threshold"],
                    "test": r["test"],
-                   "fpr_drift": r["fpr_drift_test_minus_target"]}
+                   "fpr_drift": r["fpr_drift_test_minus_target"],
+                   **({"test_true_label": r["test_true_label"]}
+                      if r["test_true_label"] is not None else {})}
             for name, r in fitted.items()},
         "base_set": base_name,
         "comparisons": comparisons,
         "verdict": _verdict(comparisons),
         "provenance": provenance_note(cfg),
     }
+    if base["_y_test_true"] is not None:
+        prof = label_noise_profile(base["_y_test"], base["_y_test_true"])
+        base_tp = int(base["test"]["tp"])
+        base_tp_true = int(base["test_true_label"]["tp"])
+        prof["base_tp_noisy_label"] = base_tp
+        prof["base_tp_true_label"] = base_tp_true
+        prof["headroom_windows_noisy_label"] = prof["ceiling_tp_windows"] - base_tp
+        prof["headroom_windows_true_label"] = (prof["n_true_positive_class"]
+                                               - base_tp_true)
+        prof["tp_by_set"] = {
+            n: {"noisy_label": int(r["test"]["tp"]),
+                "true_label": int(r["test_true_label"]["tp"])}
+            for n, r in fitted.items()}
+        out["label_noise"] = prof
+        vt = _verdict({n: {"delta": c["delta_true_label"]}
+                       for n, c in comparisons.items()})
+        vt["reading"] = (
+            "Scored against the TRUE generating class (original_label) at the "
+            "same validation-calibrated thresholds: " + (
+                "at least one augmented set improves recall beyond sampling "
+                "noise." if vt["any_distinguishable_improvement"] else
+                "no augmented set improves recall beyond sampling noise."))
+        out["verdict_true_label"] = vt
+    return out
 
 
 def _verdict(comparisons: dict) -> dict:
@@ -222,6 +346,10 @@ def run_model_comparison(df: pd.DataFrame, *, cfg=None, seed: int = 42,
             "test": at["test"],
             "fpr_drift": at["fpr_drift_test_minus_target"],
         }
+        y_true_test = true_binary(split.frame, split.test_idx)
+        if y_true_test is not None:
+            rows[name]["test_true_label"] = _true_label_scoring(
+                yte, y_true_test, s_test, at["calibration"]["threshold"])
     return {
         "track": "B (mock)",
         "feature_groups": groups,
@@ -368,6 +496,51 @@ def _aggregate_seed_deltas(per_seed: dict, seeds: list[int],
     return agg
 
 
+def _aggregate_true_label(per_seed: dict, seeds: list[int],
+                          set_names: list[str], base_set: str) -> dict | None:
+    """Per seed: noise ceiling, headroom, TP counts and true-label deltas.
+
+    None when the frame carries no true class (real data).
+    """
+    if any("label_noise" not in per_seed[s] for s in seeds):
+        return None
+    by_seed = {}
+    for s in seeds:
+        r = per_seed[s]
+        ops = r["operating_points"]
+        by_seed[s] = {
+            "label_noise": r["label_noise"],
+            "operating_points_true_label": {
+                n: {k: ops[n]["test_true_label"][k]
+                    for k in ("recall", "precision", "fpr", "tp", "fp", "fn")}
+                for n in ops},
+            "operating_points_noisy_label": {
+                n: {k: ops[n]["test"][k]
+                    for k in ("recall", "precision", "fpr", "tp", "fp", "fn")}
+                for n in ops},
+            "delta_recall_true_label": {
+                n: r["comparisons"][n]["delta_true_label"][HEADLINE_METRIC]
+                for n in set_names},
+        }
+    per_set = {}
+    for n in set_names:
+        ds = [by_seed[s]["delta_recall_true_label"][n] for s in seeds]
+        pts = [d["point"] for d in ds]
+        per_set[n] = {
+            "delta_points": [round(float(p), 6) for p in pts],
+            "mean_delta": round(float(np.mean(pts)), 6),
+            "min_delta": round(float(np.min(pts)), 6),
+            "max_delta": round(float(np.max(pts)), 6),
+            "ci_by_seed": {s: [by_seed[s]["delta_recall_true_label"][n]["ci_low"],
+                               by_seed[s]["delta_recall_true_label"][n]["ci_high"]]
+                           for s in seeds},
+            "seeds_distinguishable": int(sum(
+                1 for d in ds if (not d["includes_zero"]) and d["ci_low"] > 0)),
+            "n_seeds": len(seeds),
+        }
+    return {"base_set": base_set, "by_seed": by_seed, "per_set": per_set}
+
+
 def run_incremental_multiseed(df: pd.DataFrame, *, cfg=None, seeds=None,
                               model_name: str = R.RANDOM_FOREST) -> dict:
     """Run the headline build-up across several split seeds and aggregate.
@@ -402,6 +575,8 @@ def run_incremental_multiseed(df: pd.DataFrame, *, cfg=None, seeds=None,
                    "seeds; the null result is robust to the split seed. This is "
                    "the study's headline finding.")
 
+    true_label = _aggregate_true_label(per_seed, seeds, set_names, base_set)
+
     return {
         "track": "B (mock)",
         "model": model_name,
@@ -409,6 +584,7 @@ def run_incremental_multiseed(df: pd.DataFrame, *, cfg=None, seeds=None,
         "headline_metric": HEADLINE_METRIC,
         "fpr_budget": cfg.evaluation.target_fpr,
         "base_set": base_set,
+        **({"true_label": true_label} if true_label is not None else {}),
         "per_set": agg,
         "recall_by_seed": {
             s: {name: per_seed[s]["operating_points"][name]["test"]["recall"]

@@ -148,8 +148,13 @@ def _zeek_bool(series: pd.Series) -> pd.Series:
     return series.astype(str).str.strip().str.lower().isin(_ZEEK_TRUE)
 
 
-def identify_devices(df: pd.DataFrame, *, explicit: list[str] | None = None
-                     ) -> DeviceScan:
+FALLBACK_PRIVATE = "private"     # ipaddress.is_private (research 'auto' unit)
+FALLBACK_RFC1918 = "rfc1918"     # strict 10/8, 172.16/12, 192.168/16 (product)
+_FALLBACKS = (FALLBACK_PRIVATE, FALLBACK_RFC1918)
+
+
+def identify_devices(df: pd.DataFrame, *, explicit: list[str] | None = None,
+                     fallback: str = FALLBACK_PRIVATE) -> DeviceScan:
     """Decide which addresses in the capture are monitored devices.
 
     Three bases, in descending order of trustworthiness:
@@ -168,7 +173,18 @@ def identify_devices(df: pd.DataFrame, *, explicit: list[str] | None = None
     The basis used and the per-candidate flow counts are returned so the ingest
     report can state them; a capture that yields 300 one-flow "devices" is a
     capture of a whole network and wants an explicit --device-ip.
+
+    ``fallback`` chooses basis 3. ``"private"`` is Python's
+    ``ipaddress.is_private``, which is much wider than a LAN: it also matches
+    0.0.0.0/8, 240.0.0.0/4, 255.255.255.255, 169.254/16, the documentation
+    ranges, ``::`` and fe80::/10. It is kept as the default only so the
+    research ``auto`` unit reproduces the original totals. The product
+    adapters pass ``"rfc1918"``: strict IPv4 10/8, 172.16/12 and 192.168/16
+    (revision round 2, review item R3-NEW-1).
     """
+    if fallback not in _FALLBACKS:
+        raise ValueError(f"unknown device fallback {fallback!r}; expected one "
+                         f"of {_FALLBACKS}")
     scan = DeviceScan()
     orig = df[Z_ORIG_H].astype(str)
     resp = df[Z_RESP_H].astype(str)
@@ -196,7 +212,11 @@ def identify_devices(df: pd.DataFrame, *, explicit: list[str] | None = None
             if local:
                 scan.devices = local
                 scan.basis = "zeek local_orig/local_resp"
-        if not scan.devices:
+        if not scan.devices and fallback == FALLBACK_RFC1918:
+            from .iot23_devices import is_rfc1918
+            scan.devices = {h for h in hosts if is_rfc1918(h)}
+            scan.basis = "strict RFC 1918 address (local_* not populated)"
+        elif not scan.devices:
             scan.devices = {h for h in hosts if _is_private(h)}
             scan.basis = "private address range (local_* not populated)"
 
@@ -423,14 +443,22 @@ def ingest(input_path: str | Path, *, scenario_id: str,
             "conn.log / conn.log.labeled; a different Zeek log type has "
             "different columns and cannot be substituted."
         )
-    usecols = [f for f in header.fields
-               if f in REQUIRED_FIELDS or f in OPTIONAL_FIELDS
-               or f in (Z_LABEL, Z_DETAILED_LABEL, Z_DETAILED_LABEL_ALT)]
+    # The distributed conn.log.labeled files join their label columns with SPACES,
+    # so they arrive fused into one field ("tunnel_parents   label   detailed-label").
+    # Match on the names a field CONTAINS and split it back out, exactly as the
+    # bundle adapter does; otherwise the real files look like plain conn.logs.
+    def _wanted(field: str) -> bool:
+        return any(n in REQUIRED_FIELDS or n in OPTIONAL_FIELDS
+                   or n in (Z_LABEL, Z_DETAILED_LABEL, Z_DETAILED_LABEL_ALT)
+                   for n in (field.split() or [field]))
+
+    usecols = [f for f in header.fields if _wanted(f)]
 
     raw, header, stats = zeek.read_log(input_path, usecols=usecols,
                                        max_rows=max_flows)
     if raw.empty:
         raise IoT23Error(f"{Path(input_path).name} yielded no readable rows")
+    raw = zeek.split_combined_fields(raw)
 
     coarse, detail = _label_columns(raw)
     raw = raw.assign(

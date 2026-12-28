@@ -1,0 +1,3643 @@
+{
+ "_meta": {
+  "value": null,
+  "meaning": "Every number for the R1 revision, produced by scripts/revision_r1_analysis.py from local files. Keys p01_* = roadmap P0-1, p02_/p03_ = P0-2/P0-3, p05_ = P0-5, p17_ = P1-7. Old->new pairs: compare the *_pre_r1_* key with the matching *_auto_*/*_documented_* key.",
+  "source": "scripts/revision_r1_analysis.py"
+ },
+ "p01_seed42_ceiling_recall": {
+  "value": 0.875931,
+  "meaning": "seed 42: label-noise recall ceiling = 1 - generated-benign share of labelled test positives",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed) true_label.by_seed"
+ },
+ "p01_seed42_labelled_pos": {
+  "value": 403,
+  "meaning": "seed 42: test windows labelled malicious",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed42_labelled_pos_generated_benign": {
+  "value": 50,
+  "meaning": "seed 42: of those, generated benign (label noise)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed42_labelled_neg_generated_malicious": {
+  "value": 7,
+  "meaning": "seed 42: test windows labelled benign but generated malicious",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed42_headroom_windows_noisy": {
+  "value": 0,
+  "meaning": "seed 42: ceiling TP minus base TP, recorded label (negative = base exceeds the ceiling by flagging noise windows)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed42_headroom_windows_true": {
+  "value": 1,
+  "meaning": "seed 42: true-malicious test windows the base set misses",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed42_base_tp_noisy_vs_true": {
+  "value": [
+   353,
+   359
+  ],
+  "meaning": "seed 42: base-set TP against [recorded, true] label",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed42_tp_by_set": {
+  "value": {
+   "base (infection+payload)": {
+    "noisy_label": 353,
+    "true_label": 359
+   },
+   "base + resolution": {
+    "noisy_label": 354,
+    "true_label": 360
+   },
+   "base + relay": {
+    "noisy_label": 354,
+    "true_label": 360
+   },
+   "base + resolution + relay": {
+    "noisy_label": 354,
+    "true_label": 360
+   }
+  },
+  "meaning": "seed 42: TP per feature set, recorded and true label",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed42_true_base": {
+  "value": {
+   "recall": 0.997222,
+   "fpr": 0.005417,
+   "precision": 0.965054,
+   "tp": 359,
+   "fp": 13
+  },
+  "meaning": "seed 42, base (infection+payload): metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed42_true_res": {
+  "value": {
+   "recall": 1.0,
+   "fpr": 0.0075,
+   "precision": 0.952381,
+   "tp": 360,
+   "fp": 18
+  },
+  "meaning": "seed 42, base + resolution: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed42_true_relay": {
+  "value": {
+   "recall": 1.0,
+   "fpr": 0.00875,
+   "precision": 0.944882,
+   "tp": 360,
+   "fp": 21
+  },
+  "meaning": "seed 42, base + relay: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed42_true_both": {
+  "value": {
+   "recall": 1.0,
+   "fpr": 0.009167,
+   "precision": 0.942408,
+   "tp": 360,
+   "fp": 22
+  },
+  "meaning": "seed 42, base + resolution + relay: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed42_delta_true_res": {
+  "value": [
+   0.002778,
+   0.0,
+   0.008831
+  ],
+  "meaning": "seed 42, base + resolution minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed42_delta_true_relay": {
+  "value": [
+   0.002778,
+   0.0,
+   0.008831
+  ],
+  "meaning": "seed 42, base + relay minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed42_delta_true_both": {
+  "value": [
+   0.002778,
+   0.0,
+   0.008831
+  ],
+  "meaning": "seed 42, base + resolution + relay minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed7_ceiling_recall": {
+  "value": 0.896203,
+  "meaning": "seed 7: label-noise recall ceiling = 1 - generated-benign share of labelled test positives",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed) true_label.by_seed"
+ },
+ "p01_seed7_labelled_pos": {
+  "value": 395,
+  "meaning": "seed 7: test windows labelled malicious",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed7_labelled_pos_generated_benign": {
+  "value": 41,
+  "meaning": "seed 7: of those, generated benign (label noise)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed7_labelled_neg_generated_malicious": {
+  "value": 6,
+  "meaning": "seed 7: test windows labelled benign but generated malicious",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed7_headroom_windows_noisy": {
+  "value": -1,
+  "meaning": "seed 7: ceiling TP minus base TP, recorded label (negative = base exceeds the ceiling by flagging noise windows)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed7_headroom_windows_true": {
+  "value": 0,
+  "meaning": "seed 7: true-malicious test windows the base set misses",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed7_base_tp_noisy_vs_true": {
+  "value": [
+   355,
+   360
+  ],
+  "meaning": "seed 7: base-set TP against [recorded, true] label",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed7_tp_by_set": {
+  "value": {
+   "base (infection+payload)": {
+    "noisy_label": 355,
+    "true_label": 360
+   },
+   "base + resolution": {
+    "noisy_label": 352,
+    "true_label": 357
+   },
+   "base + relay": {
+    "noisy_label": 355,
+    "true_label": 360
+   },
+   "base + resolution + relay": {
+    "noisy_label": 355,
+    "true_label": 360
+   }
+  },
+  "meaning": "seed 7: TP per feature set, recorded and true label",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed7_true_base": {
+  "value": {
+   "recall": 1.0,
+   "fpr": 0.009583,
+   "precision": 0.939948,
+   "tp": 360,
+   "fp": 23
+  },
+  "meaning": "seed 7, base (infection+payload): metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed7_true_res": {
+  "value": {
+   "recall": 0.991667,
+   "fpr": 0.0075,
+   "precision": 0.952,
+   "tp": 357,
+   "fp": 18
+  },
+  "meaning": "seed 7, base + resolution: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed7_true_relay": {
+  "value": {
+   "recall": 1.0,
+   "fpr": 0.009167,
+   "precision": 0.942408,
+   "tp": 360,
+   "fp": 22
+  },
+  "meaning": "seed 7, base + relay: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed7_true_both": {
+  "value": {
+   "recall": 1.0,
+   "fpr": 0.01,
+   "precision": 0.9375,
+   "tp": 360,
+   "fp": 24
+  },
+  "meaning": "seed 7, base + resolution + relay: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed7_delta_true_res": {
+  "value": [
+   -0.008333,
+   -0.019444,
+   0.0
+  ],
+  "meaning": "seed 7, base + resolution minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed7_delta_true_relay": {
+  "value": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "meaning": "seed 7, base + relay minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed7_delta_true_both": {
+  "value": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "meaning": "seed 7, base + resolution + relay minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed123_ceiling_recall": {
+  "value": 0.896465,
+  "meaning": "seed 123: label-noise recall ceiling = 1 - generated-benign share of labelled test positives",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed) true_label.by_seed"
+ },
+ "p01_seed123_labelled_pos": {
+  "value": 396,
+  "meaning": "seed 123: test windows labelled malicious",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed123_labelled_pos_generated_benign": {
+  "value": 41,
+  "meaning": "seed 123: of those, generated benign (label noise)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed123_labelled_neg_generated_malicious": {
+  "value": 5,
+  "meaning": "seed 123: test windows labelled benign but generated malicious",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed123_headroom_windows_noisy": {
+  "value": 0,
+  "meaning": "seed 123: ceiling TP minus base TP, recorded label (negative = base exceeds the ceiling by flagging noise windows)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed123_headroom_windows_true": {
+  "value": 1,
+  "meaning": "seed 123: true-malicious test windows the base set misses",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed123_base_tp_noisy_vs_true": {
+  "value": [
+   355,
+   359
+  ],
+  "meaning": "seed 123: base-set TP against [recorded, true] label",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed123_tp_by_set": {
+  "value": {
+   "base (infection+payload)": {
+    "noisy_label": 355,
+    "true_label": 359
+   },
+   "base + resolution": {
+    "noisy_label": 356,
+    "true_label": 360
+   },
+   "base + relay": {
+    "noisy_label": 354,
+    "true_label": 359
+   },
+   "base + resolution + relay": {
+    "noisy_label": 356,
+    "true_label": 360
+   }
+  },
+  "meaning": "seed 123: TP per feature set, recorded and true label",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed123_true_base": {
+  "value": {
+   "recall": 0.997222,
+   "fpr": 0.012083,
+   "precision": 0.925258,
+   "tp": 359,
+   "fp": 29
+  },
+  "meaning": "seed 123, base (infection+payload): metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed123_true_res": {
+  "value": {
+   "recall": 1.0,
+   "fpr": 0.0125,
+   "precision": 0.923077,
+   "tp": 360,
+   "fp": 30
+  },
+  "meaning": "seed 123, base + resolution: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed123_true_relay": {
+  "value": {
+   "recall": 0.997222,
+   "fpr": 0.0075,
+   "precision": 0.952255,
+   "tp": 359,
+   "fp": 18
+  },
+  "meaning": "seed 123, base + relay: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed123_true_both": {
+  "value": {
+   "recall": 1.0,
+   "fpr": 0.00875,
+   "precision": 0.944882,
+   "tp": 360,
+   "fp": 21
+  },
+  "meaning": "seed 123, base + resolution + relay: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed123_delta_true_res": {
+  "value": [
+   0.002778,
+   0.0,
+   0.009677
+  ],
+  "meaning": "seed 123, base + resolution minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed123_delta_true_relay": {
+  "value": [
+   0.0,
+   -0.0075,
+   0.008333
+  ],
+  "meaning": "seed 123, base + relay minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed123_delta_true_both": {
+  "value": [
+   0.002778,
+   0.0,
+   0.009677
+  ],
+  "meaning": "seed 123, base + resolution + relay minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed2024_ceiling_recall": {
+  "value": 0.860241,
+  "meaning": "seed 2024: label-noise recall ceiling = 1 - generated-benign share of labelled test positives",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed) true_label.by_seed"
+ },
+ "p01_seed2024_labelled_pos": {
+  "value": 415,
+  "meaning": "seed 2024: test windows labelled malicious",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed2024_labelled_pos_generated_benign": {
+  "value": 58,
+  "meaning": "seed 2024: of those, generated benign (label noise)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed2024_labelled_neg_generated_malicious": {
+  "value": 3,
+  "meaning": "seed 2024: test windows labelled benign but generated malicious",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed2024_headroom_windows_noisy": {
+  "value": 0,
+  "meaning": "seed 2024: ceiling TP minus base TP, recorded label (negative = base exceeds the ceiling by flagging noise windows)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed2024_headroom_windows_true": {
+  "value": 1,
+  "meaning": "seed 2024: true-malicious test windows the base set misses",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed2024_base_tp_noisy_vs_true": {
+  "value": [
+   357,
+   359
+  ],
+  "meaning": "seed 2024: base-set TP against [recorded, true] label",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed2024_tp_by_set": {
+  "value": {
+   "base (infection+payload)": {
+    "noisy_label": 357,
+    "true_label": 359
+   },
+   "base + resolution": {
+    "noisy_label": 358,
+    "true_label": 360
+   },
+   "base + relay": {
+    "noisy_label": 358,
+    "true_label": 360
+   },
+   "base + resolution + relay": {
+    "noisy_label": 358,
+    "true_label": 360
+   }
+  },
+  "meaning": "seed 2024: TP per feature set, recorded and true label",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed2024_true_base": {
+  "value": {
+   "recall": 0.997222,
+   "fpr": 0.010417,
+   "precision": 0.934896,
+   "tp": 359,
+   "fp": 25
+  },
+  "meaning": "seed 2024, base (infection+payload): metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed2024_true_res": {
+  "value": {
+   "recall": 1.0,
+   "fpr": 0.01625,
+   "precision": 0.902256,
+   "tp": 360,
+   "fp": 39
+  },
+  "meaning": "seed 2024, base + resolution: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed2024_true_relay": {
+  "value": {
+   "recall": 1.0,
+   "fpr": 0.014583,
+   "precision": 0.911392,
+   "tp": 360,
+   "fp": 35
+  },
+  "meaning": "seed 2024, base + relay: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed2024_true_both": {
+  "value": {
+   "recall": 1.0,
+   "fpr": 0.010417,
+   "precision": 0.935065,
+   "tp": 360,
+   "fp": 25
+  },
+  "meaning": "seed 2024, base + resolution + relay: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed2024_delta_true_res": {
+  "value": [
+   0.002778,
+   0.0,
+   0.009098
+  ],
+  "meaning": "seed 2024, base + resolution minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed2024_delta_true_relay": {
+  "value": [
+   0.002778,
+   0.0,
+   0.009098
+  ],
+  "meaning": "seed 2024, base + relay minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed2024_delta_true_both": {
+  "value": [
+   0.002778,
+   0.0,
+   0.009098
+  ],
+  "meaning": "seed 2024, base + resolution + relay minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed99_ceiling_recall": {
+  "value": 0.87715,
+  "meaning": "seed 99: label-noise recall ceiling = 1 - generated-benign share of labelled test positives",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed) true_label.by_seed"
+ },
+ "p01_seed99_labelled_pos": {
+  "value": 407,
+  "meaning": "seed 99: test windows labelled malicious",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed99_labelled_pos_generated_benign": {
+  "value": 50,
+  "meaning": "seed 99: of those, generated benign (label noise)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed99_labelled_neg_generated_malicious": {
+  "value": 3,
+  "meaning": "seed 99: test windows labelled benign but generated malicious",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed99_headroom_windows_noisy": {
+  "value": 1,
+  "meaning": "seed 99: ceiling TP minus base TP, recorded label (negative = base exceeds the ceiling by flagging noise windows)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed99_headroom_windows_true": {
+  "value": 1,
+  "meaning": "seed 99: true-malicious test windows the base set misses",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed99_base_tp_noisy_vs_true": {
+  "value": [
+   356,
+   359
+  ],
+  "meaning": "seed 99: base-set TP against [recorded, true] label",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed99_tp_by_set": {
+  "value": {
+   "base (infection+payload)": {
+    "noisy_label": 356,
+    "true_label": 359
+   },
+   "base + resolution": {
+    "noisy_label": 357,
+    "true_label": 360
+   },
+   "base + relay": {
+    "noisy_label": 355,
+    "true_label": 358
+   },
+   "base + resolution + relay": {
+    "noisy_label": 355,
+    "true_label": 358
+   }
+  },
+  "meaning": "seed 99: TP per feature set, recorded and true label",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed99_true_base": {
+  "value": {
+   "recall": 0.997222,
+   "fpr": 0.0025,
+   "precision": 0.983562,
+   "tp": 359,
+   "fp": 6
+  },
+  "meaning": "seed 99, base (infection+payload): metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed99_true_res": {
+  "value": {
+   "recall": 1.0,
+   "fpr": 0.005,
+   "precision": 0.967742,
+   "tp": 360,
+   "fp": 12
+  },
+  "meaning": "seed 99, base + resolution: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed99_true_relay": {
+  "value": {
+   "recall": 0.994444,
+   "fpr": 0.00375,
+   "precision": 0.975477,
+   "tp": 358,
+   "fp": 9
+  },
+  "meaning": "seed 99, base + relay: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed99_true_both": {
+  "value": {
+   "recall": 0.994444,
+   "fpr": 0.004167,
+   "precision": 0.972826,
+   "tp": 358,
+   "fp": 10
+  },
+  "meaning": "seed 99, base + resolution + relay: metrics vs TRUE class at the same validation-calibrated threshold",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed99_delta_true_res": {
+  "value": [
+   0.002778,
+   0.0,
+   0.009091
+  ],
+  "meaning": "seed 99, base + resolution minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed99_delta_true_relay": {
+  "value": [
+   -0.002778,
+   -0.009091,
+   0.0
+  ],
+  "meaning": "seed 99, base + relay minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_seed99_delta_true_both": {
+  "value": [
+   -0.002778,
+   -0.009091,
+   0.0
+  ],
+  "meaning": "seed 99, base + resolution + relay minus base: recall vs TRUE class, point and 95% paired device bootstrap (B=1000)",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_true_delta_points_res": {
+  "value": [
+   0.002778,
+   -0.008333,
+   0.002778,
+   0.002778,
+   0.002778
+  ],
+  "meaning": "base + resolution: true-label recall delta per seed 42,7,123,2024,99",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_true_seeds_distinguishable_res": {
+  "value": 0,
+  "meaning": "base + resolution: seeds whose true-label recall-delta CI lies above 0",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_true_delta_points_relay": {
+  "value": [
+   0.002778,
+   0.0,
+   0.0,
+   0.002778,
+   -0.002778
+  ],
+  "meaning": "base + relay: true-label recall delta per seed 42,7,123,2024,99",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_true_seeds_distinguishable_relay": {
+  "value": 0,
+  "meaning": "base + relay: seeds whose true-label recall-delta CI lies above 0",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_true_delta_points_both": {
+  "value": [
+   0.002778,
+   0.0,
+   0.002778,
+   0.002778,
+   -0.002778
+  ],
+  "meaning": "base + resolution + relay: true-label recall delta per seed 42,7,123,2024,99",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_true_seeds_distinguishable_both": {
+  "value": 0,
+  "meaning": "base + resolution + relay: seeds whose true-label recall-delta CI lies above 0",
+  "source": "results/reports/multiseed_incremental_r1.json (experiment.run_incremental_multiseed)"
+ },
+ "p01_dropone_infection": {
+  "value": [
+   0.004963,
+   0.0,
+   0.01279
+  ],
+  "meaning": "negative control: full minus (full without infection group) recall, seed 42, 95% device CI (includes 0)",
+  "source": "results/reports/drop_one.json drops.infection"
+ },
+ "p01_reproduced_recorded_label_results": {
+  "value": true,
+  "meaning": "R1 re-run reproduces every pre-R1 recorded-label threshold, test metric, delta and multiseed point exactly",
+  "source": "incremental_value(_r1).json, multiseed_incremental(_r1).json"
+ },
+ "p03_pre_r1_windows": {
+  "value": 9959,
+  "meaning": "real-track windows (pre_r1)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_pre_r1_devices": {
+  "value": 4854,
+  "meaning": "distinct device ids (pre_r1)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_pre_r1_capture_device_pairs": {
+  "value": 4865,
+  "meaning": "distinct (capture, device) pairs (pre_r1)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_pre_r1_class_counts": {
+  "value": {
+   "benign_real": 6996,
+   "traditional_botnet_activity": 2228,
+   "traditional_c2": 735
+  },
+  "meaning": "windows per research class (pre_r1)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_pre_r1_ens_query_rate": {
+  "value": [
+   8960,
+   0
+  ],
+  "meaning": "ens_query_rate: [windows measured, non-zero] (pre_r1)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_pre_r1_rpc_endpoint_ratio": {
+  "value": [
+   8960,
+   0
+  ],
+  "meaning": "rpc_endpoint_ratio: [windows measured, non-zero] (pre_r1)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_pre_r1_resolution_entropy": {
+  "value": [
+   564,
+   561
+  ],
+  "meaning": "resolution_entropy: [windows measured, non-zero] (pre_r1)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_pre_r1_serverlist_pull": {
+  "value": [
+   8960,
+   0
+  ],
+  "meaning": "serverlist_pull: [windows measured, non-zero] (pre_r1)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_pre_r1_bidir_flow_duration": {
+  "value": [
+   9959,
+   2952
+  ],
+  "meaning": "bidir_flow_duration: [windows measured, non-zero] (pre_r1)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_pre_r1_flow_fanout": {
+  "value": [
+   9959,
+   2952
+  ],
+  "meaning": "flow_fanout: [windows measured, non-zero] (pre_r1)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_pre_r1_upnp_addportmapping": {
+  "value": [
+   8960,
+   0
+  ],
+  "meaning": "upnp_addportmapping: [windows measured, non-zero] (pre_r1)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_pre_r1_updownlink_ratio": {
+  "value": [
+   3928,
+   3912
+  ],
+  "meaning": "updownlink_ratio: [windows measured, non-zero] (pre_r1)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_pre_r1_updownlink_at_cap": {
+  "value": [
+   1117,
+   3928
+  ],
+  "meaning": "uplink-to-downlink ratio windows at the 5.0 cap, of measured (pre_r1)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_documented_windows": {
+  "value": 3828,
+  "meaning": "real-track windows (documented)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_documented_devices": {
+  "value": 11,
+  "meaning": "distinct device ids (documented)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_documented_capture_device_pairs": {
+  "value": 12,
+  "meaning": "distinct (capture, device) pairs (documented)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_documented_class_counts": {
+  "value": {
+   "traditional_botnet_activity": 2226,
+   "benign_real": 867,
+   "traditional_c2": 735
+  },
+  "meaning": "windows per research class (documented)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_documented_ens_query_rate": {
+  "value": [
+   2843,
+   0
+  ],
+  "meaning": "ens_query_rate: [windows measured, non-zero] (documented)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_documented_rpc_endpoint_ratio": {
+  "value": [
+   127,
+   0
+  ],
+  "meaning": "rpc_endpoint_ratio: [windows measured, non-zero] (documented)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_documented_resolution_entropy": {
+  "value": [
+   444,
+   444
+  ],
+  "meaning": "resolution_entropy: [windows measured, non-zero] (documented)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_documented_serverlist_pull": {
+  "value": [
+   2843,
+   0
+  ],
+  "meaning": "serverlist_pull: [windows measured, non-zero] (documented)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_documented_bidir_flow_duration": {
+  "value": [
+   3828,
+   2936
+  ],
+  "meaning": "bidir_flow_duration: [windows measured, non-zero] (documented)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_documented_flow_fanout": {
+  "value": [
+   3828,
+   2936
+  ],
+  "meaning": "flow_fanout: [windows measured, non-zero] (documented)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_documented_upnp_addportmapping": {
+  "value": [
+   2843,
+   0
+  ],
+  "meaning": "upnp_addportmapping: [windows measured, non-zero] (documented)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_documented_updownlink_ratio": {
+  "value": [
+   3214,
+   2956
+  ],
+  "meaning": "updownlink_ratio: [windows measured, non-zero] (documented)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_documented_updownlink_at_cap": {
+  "value": [
+   171,
+   3214
+  ],
+  "meaning": "uplink-to-downlink ratio windows at the 5.0 cap, of measured (documented)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_local_windows": {
+  "value": 5261,
+  "meaning": "real-track windows (local)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_local_devices": {
+  "value": 287,
+  "meaning": "distinct device ids (local)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_local_capture_device_pairs": {
+  "value": 298,
+  "meaning": "distinct (capture, device) pairs (local)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_local_class_counts": {
+  "value": {
+   "benign_real": 2298,
+   "traditional_botnet_activity": 2228,
+   "traditional_c2": 735
+  },
+  "meaning": "windows per research class (local)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_local_ens_query_rate": {
+  "value": [
+   4263,
+   0
+  ],
+  "meaning": "ens_query_rate: [windows measured, non-zero] (local)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_local_rpc_endpoint_ratio": {
+  "value": [
+   127,
+   0
+  ],
+  "meaning": "rpc_endpoint_ratio: [windows measured, non-zero] (local)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_local_resolution_entropy": {
+  "value": [
+   484,
+   484
+  ],
+  "meaning": "resolution_entropy: [windows measured, non-zero] (local)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_local_serverlist_pull": {
+  "value": [
+   4263,
+   0
+  ],
+  "meaning": "serverlist_pull: [windows measured, non-zero] (local)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_local_bidir_flow_duration": {
+  "value": [
+   5261,
+   2949
+  ],
+  "meaning": "bidir_flow_duration: [windows measured, non-zero] (local)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_local_flow_fanout": {
+  "value": [
+   5261,
+   2949
+  ],
+  "meaning": "flow_fanout: [windows measured, non-zero] (local)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_local_upnp_addportmapping": {
+  "value": [
+   4263,
+   0
+  ],
+  "meaning": "upnp_addportmapping: [windows measured, non-zero] (local)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_local_updownlink_ratio": {
+  "value": [
+   3798,
+   3782
+  ],
+  "meaning": "updownlink_ratio: [windows measured, non-zero] (local)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_local_updownlink_at_cap": {
+  "value": [
+   989,
+   3798
+  ],
+  "meaning": "uplink-to-downlink ratio windows at the 5.0 cap, of measured (local)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_auto_windows": {
+  "value": 9959,
+  "meaning": "real-track windows (auto)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_auto_devices": {
+  "value": 4854,
+  "meaning": "distinct device ids (auto)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_auto_capture_device_pairs": {
+  "value": 4865,
+  "meaning": "distinct (capture, device) pairs (auto)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_auto_class_counts": {
+  "value": {
+   "benign_real": 6996,
+   "traditional_botnet_activity": 2228,
+   "traditional_c2": 735
+  },
+  "meaning": "windows per research class (auto)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_auto_ens_query_rate": {
+  "value": [
+   8960,
+   0
+  ],
+  "meaning": "ens_query_rate: [windows measured, non-zero] (auto)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_auto_rpc_endpoint_ratio": {
+  "value": [
+   127,
+   0
+  ],
+  "meaning": "rpc_endpoint_ratio: [windows measured, non-zero] (auto)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_auto_resolution_entropy": {
+  "value": [
+   564,
+   561
+  ],
+  "meaning": "resolution_entropy: [windows measured, non-zero] (auto)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_auto_serverlist_pull": {
+  "value": [
+   8960,
+   0
+  ],
+  "meaning": "serverlist_pull: [windows measured, non-zero] (auto)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_auto_bidir_flow_duration": {
+  "value": [
+   9959,
+   2952
+  ],
+  "meaning": "bidir_flow_duration: [windows measured, non-zero] (auto)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_auto_flow_fanout": {
+  "value": [
+   9959,
+   2952
+  ],
+  "meaning": "flow_fanout: [windows measured, non-zero] (auto)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_auto_upnp_addportmapping": {
+  "value": [
+   8960,
+   0
+  ],
+  "meaning": "upnp_addportmapping: [windows measured, non-zero] (auto)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_auto_updownlink_ratio": {
+  "value": [
+   3928,
+   3912
+  ],
+  "meaning": "updownlink_ratio: [windows measured, non-zero] (auto)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p03_auto_updownlink_at_cap": {
+  "value": [
+   1117,
+   3928
+  ],
+  "meaning": "uplink-to-downlink ratio windows at the 5.0 cap, of measured (auto)",
+  "source": "results/reports/real_track_r1.json"
+ },
+ "p02_documented_denominator_windows_with_tls_or_http_record": {
+  "value": 250,
+  "meaning": "sum over captures of windows_with_tls_or_http_record (documented)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_documented_denominator_windows_with_session": {
+  "value": 127,
+  "meaning": "sum over captures of windows_with_session (documented)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_documented_denominator_windows_with_gateway_contact": {
+  "value": 0,
+  "meaning": "sum over captures of windows_with_gateway_contact (documented)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_documented_denominator_windows_with_http_request": {
+  "value": 249,
+  "meaning": "sum over captures of windows_with_http_request (documented)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_documented_denominator_ssdp_windows": {
+  "value": 32,
+  "meaning": "sum over captures of ssdp_windows (documented)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_documented_denominator_windows_with_dns_record": {
+  "value": 444,
+  "meaning": "sum over captures of windows_with_dns_record (documented)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_documented_denominator_windows_with_ssl_record": {
+  "value": 44,
+  "meaning": "sum over captures of windows_with_ssl_record (documented)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_documented_denominator_windows_with_upnp_marker": {
+  "value": 0,
+  "meaning": "sum over captures of windows_with_upnp_marker (documented)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_documented_denominator_dns_records": {
+  "value": 9203,
+  "meaning": "sum over captures of dns_records (documented)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_documented_denominator_http_records": {
+  "value": 3669,
+  "meaning": "sum over captures of http_records (documented)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_documented_denominator_ssl_records": {
+  "value": 88,
+  "meaning": "sum over captures of ssl_records (documented)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_documented_denominator_dns_records_in_device_windows": {
+  "value": 8522,
+  "meaning": "sum over captures of dns_records_in_device_windows (documented)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_documented_denominator_http_records_in_device_windows": {
+  "value": 3668,
+  "meaning": "sum over captures of http_records_in_device_windows (documented)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_documented_denominator_ssl_records_in_device_windows": {
+  "value": 88,
+  "meaning": "sum over captures of ssl_records_in_device_windows (documented)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_local_denominator_windows_with_tls_or_http_record": {
+  "value": 250,
+  "meaning": "sum over captures of windows_with_tls_or_http_record (local)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_local_denominator_windows_with_session": {
+  "value": 127,
+  "meaning": "sum over captures of windows_with_session (local)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_local_denominator_windows_with_gateway_contact": {
+  "value": 0,
+  "meaning": "sum over captures of windows_with_gateway_contact (local)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_local_denominator_windows_with_http_request": {
+  "value": 249,
+  "meaning": "sum over captures of windows_with_http_request (local)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_local_denominator_ssdp_windows": {
+  "value": 34,
+  "meaning": "sum over captures of ssdp_windows (local)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_local_denominator_windows_with_dns_record": {
+  "value": 484,
+  "meaning": "sum over captures of windows_with_dns_record (local)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_local_denominator_windows_with_ssl_record": {
+  "value": 44,
+  "meaning": "sum over captures of windows_with_ssl_record (local)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_local_denominator_windows_with_upnp_marker": {
+  "value": 0,
+  "meaning": "sum over captures of windows_with_upnp_marker (local)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_local_denominator_dns_records": {
+  "value": 9203,
+  "meaning": "sum over captures of dns_records (local)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_local_denominator_http_records": {
+  "value": 3669,
+  "meaning": "sum over captures of http_records (local)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_local_denominator_ssl_records": {
+  "value": 88,
+  "meaning": "sum over captures of ssl_records (local)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_local_denominator_dns_records_in_device_windows": {
+  "value": 8765,
+  "meaning": "sum over captures of dns_records_in_device_windows (local)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_local_denominator_http_records_in_device_windows": {
+  "value": 3668,
+  "meaning": "sum over captures of http_records_in_device_windows (local)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_local_denominator_ssl_records_in_device_windows": {
+  "value": 88,
+  "meaning": "sum over captures of ssl_records_in_device_windows (local)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_auto_denominator_windows_with_tls_or_http_record": {
+  "value": 250,
+  "meaning": "sum over captures of windows_with_tls_or_http_record (auto)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_auto_denominator_windows_with_session": {
+  "value": 127,
+  "meaning": "sum over captures of windows_with_session (auto)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_auto_denominator_windows_with_gateway_contact": {
+  "value": 0,
+  "meaning": "sum over captures of windows_with_gateway_contact (auto)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_auto_denominator_windows_with_http_request": {
+  "value": 249,
+  "meaning": "sum over captures of windows_with_http_request (auto)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_auto_denominator_ssdp_windows": {
+  "value": 34,
+  "meaning": "sum over captures of ssdp_windows (auto)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_auto_denominator_windows_with_dns_record": {
+  "value": 564,
+  "meaning": "sum over captures of windows_with_dns_record (auto)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_auto_denominator_windows_with_ssl_record": {
+  "value": 44,
+  "meaning": "sum over captures of windows_with_ssl_record (auto)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_auto_denominator_windows_with_upnp_marker": {
+  "value": 0,
+  "meaning": "sum over captures of windows_with_upnp_marker (auto)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_auto_denominator_dns_records": {
+  "value": 9203,
+  "meaning": "sum over captures of dns_records (auto)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_auto_denominator_http_records": {
+  "value": 3669,
+  "meaning": "sum over captures of http_records (auto)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_auto_denominator_ssl_records": {
+  "value": 88,
+  "meaning": "sum over captures of ssl_records (auto)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_auto_denominator_dns_records_in_device_windows": {
+  "value": 9188,
+  "meaning": "sum over captures of dns_records_in_device_windows (auto)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_auto_denominator_http_records_in_device_windows": {
+  "value": 3668,
+  "meaning": "sum over captures of http_records_in_device_windows (auto)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p02_auto_denominator_ssl_records_in_device_windows": {
+  "value": 88,
+  "meaning": "sum over captures of ssl_records_in_device_windows (auto)",
+  "source": "results/reports/real_track_r1.json denominator_totals"
+ },
+ "p05_hp_pre_r1_alerting": {
+  "value": [
+   197,
+   246
+  ],
+  "meaning": "CTU-Honeypot-Capture-5-1 (pre_r1): [alerting windows, windows]",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_pre_r1_relay_bands": {
+  "value": {
+   "at cap (=5.0)": 160,
+   "(0.7,1.0]": 23,
+   "(1.0,2.0]": 9,
+   "(2.0,5.0) below cap": 4
+  },
+  "meaning": "CTU-Honeypot-Capture-5-1 (pre_r1): relay-rule hits by uplink/downlink ratio band",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_pre_r1_rule_firing": {
+  "value": {
+   "beacon_interval": 110,
+   "updownlink_ratio": 196
+  },
+  "meaning": "CTU-Honeypot-Capture-5-1 (pre_r1): windows on which each rule fired",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_pre_r1_votes_ge123": {
+  "value": [
+   197,
+   109,
+   0
+  ],
+  "meaning": "CTU-Honeypot-Capture-5-1 (pre_r1): windows with >=1, >=2, >=3 votes",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_pre_r1_categories": {
+  "value": {
+   "BENIGN_OR_NO_ALERT": 25,
+   "SUSPICIOUS_RELAY_PATTERN": 196,
+   "SUSPICIOUS_CONVENTIONAL_BOTNET_PATTERN": 1,
+   "INSUFFICIENT_TELEMETRY": 24
+  },
+  "meaning": "CTU-Honeypot-Capture-5-1 (pre_r1): verdict categories",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_documented_alerting": {
+  "value": [
+   36,
+   61
+  ],
+  "meaning": "CTU-Honeypot-Capture-5-1 (documented): [alerting windows, windows]",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_documented_relay_bands": {
+  "value": {
+   "at cap (=5.0)": 0,
+   "(0.7,1.0]": 23,
+   "(1.0,2.0]": 8,
+   "(2.0,5.0) below cap": 4
+  },
+  "meaning": "CTU-Honeypot-Capture-5-1 (documented): relay-rule hits by uplink/downlink ratio band",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_documented_rule_firing": {
+  "value": {
+   "updownlink_ratio": 35,
+   "beacon_interval": 1
+  },
+  "meaning": "CTU-Honeypot-Capture-5-1 (documented): windows on which each rule fired",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_documented_votes_ge123": {
+  "value": [
+   36,
+   0,
+   0
+  ],
+  "meaning": "CTU-Honeypot-Capture-5-1 (documented): windows with >=1, >=2, >=3 votes",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_documented_categories": {
+  "value": {
+   "BENIGN_OR_NO_ALERT": 25,
+   "SUSPICIOUS_RELAY_PATTERN": 35,
+   "SUSPICIOUS_CONVENTIONAL_BOTNET_PATTERN": 1
+  },
+  "meaning": "CTU-Honeypot-Capture-5-1 (documented): verdict categories",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_local_alerting": {
+  "value": [
+   69,
+   101
+  ],
+  "meaning": "CTU-Honeypot-Capture-5-1 (local): [alerting windows, windows]",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_local_relay_bands": {
+  "value": {
+   "at cap (=5.0)": 33,
+   "(0.7,1.0]": 23,
+   "(1.0,2.0]": 8,
+   "(2.0,5.0) below cap": 4
+  },
+  "meaning": "CTU-Honeypot-Capture-5-1 (local): relay-rule hits by uplink/downlink ratio band",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_local_rule_firing": {
+  "value": {
+   "updownlink_ratio": 68,
+   "beacon_interval": 17
+  },
+  "meaning": "CTU-Honeypot-Capture-5-1 (local): windows on which each rule fired",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_local_votes_ge123": {
+  "value": [
+   69,
+   16,
+   0
+  ],
+  "meaning": "CTU-Honeypot-Capture-5-1 (local): windows with >=1, >=2, >=3 votes",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_local_categories": {
+  "value": {
+   "BENIGN_OR_NO_ALERT": 25,
+   "SUSPICIOUS_RELAY_PATTERN": 68,
+   "SUSPICIOUS_CONVENTIONAL_BOTNET_PATTERN": 1,
+   "INSUFFICIENT_TELEMETRY": 7
+  },
+  "meaning": "CTU-Honeypot-Capture-5-1 (local): verdict categories",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_auto_alerting": {
+  "value": [
+   197,
+   246
+  ],
+  "meaning": "CTU-Honeypot-Capture-5-1 (auto): [alerting windows, windows]",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_auto_relay_bands": {
+  "value": {
+   "at cap (=5.0)": 160,
+   "(0.7,1.0]": 23,
+   "(1.0,2.0]": 9,
+   "(2.0,5.0) below cap": 4
+  },
+  "meaning": "CTU-Honeypot-Capture-5-1 (auto): relay-rule hits by uplink/downlink ratio band",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_auto_rule_firing": {
+  "value": {
+   "beacon_interval": 110,
+   "updownlink_ratio": 196
+  },
+  "meaning": "CTU-Honeypot-Capture-5-1 (auto): windows on which each rule fired",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_auto_votes_ge123": {
+  "value": [
+   197,
+   109,
+   0
+  ],
+  "meaning": "CTU-Honeypot-Capture-5-1 (auto): windows with >=1, >=2, >=3 votes",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_hp_auto_categories": {
+  "value": {
+   "BENIGN_OR_NO_ALERT": 25,
+   "SUSPICIOUS_RELAY_PATTERN": 196,
+   "SUSPICIOUS_CONVENTIONAL_BOTNET_PATTERN": 1,
+   "INSUFFICIENT_TELEMETRY": 24
+  },
+  "meaning": "CTU-Honeypot-Capture-5-1 (auto): verdict categories",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_pre_r1_alerting": {
+  "value": [
+   133,
+   289
+  ],
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (pre_r1): [alerting windows, windows]",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_pre_r1_relay_bands": {
+  "value": {
+   "at cap (=5.0)": 3,
+   "(0.7,1.0]": 113,
+   "(1.0,2.0]": 8,
+   "(2.0,5.0) below cap": 0
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (pre_r1): relay-rule hits by uplink/downlink ratio band",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_pre_r1_rule_firing": {
+  "value": {
+   "updownlink_ratio": 124,
+   "beacon_interval": 119
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (pre_r1): windows on which each rule fired",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_pre_r1_votes_ge123": {
+  "value": [
+   133,
+   110,
+   0
+  ],
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (pre_r1): windows with >=1, >=2, >=3 votes",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_pre_r1_categories": {
+  "value": {
+   "BENIGN_OR_NO_ALERT": 147,
+   "SUSPICIOUS_RELAY_PATTERN": 124,
+   "SUSPICIOUS_CONVENTIONAL_BOTNET_PATTERN": 9,
+   "INSUFFICIENT_TELEMETRY": 9
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (pre_r1): verdict categories",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_pre_r1_relay_vs_label": {
+  "value": {
+   "benign_real": 112,
+   "traditional_c2": 10,
+   "traditional_botnet_activity": 2
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (pre_r1): SUSPICIOUS_RELAY_PATTERN windows by dataset research class",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_documented_alerting": {
+  "value": [
+   133,
+   288
+  ],
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (documented): [alerting windows, windows]",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_documented_relay_bands": {
+  "value": {
+   "at cap (=5.0)": 3,
+   "(0.7,1.0]": 113,
+   "(1.0,2.0]": 8,
+   "(2.0,5.0) below cap": 0
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (documented): relay-rule hits by uplink/downlink ratio band",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_documented_rule_firing": {
+  "value": {
+   "updownlink_ratio": 124,
+   "beacon_interval": 119
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (documented): windows on which each rule fired",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_documented_votes_ge123": {
+  "value": [
+   133,
+   110,
+   0
+  ],
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (documented): windows with >=1, >=2, >=3 votes",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_documented_categories": {
+  "value": {
+   "BENIGN_OR_NO_ALERT": 147,
+   "SUSPICIOUS_RELAY_PATTERN": 124,
+   "SUSPICIOUS_CONVENTIONAL_BOTNET_PATTERN": 9,
+   "INSUFFICIENT_TELEMETRY": 8
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (documented): verdict categories",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_documented_relay_vs_label": {
+  "value": {
+   "benign_real": 112,
+   "traditional_c2": 10,
+   "traditional_botnet_activity": 2
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (documented): SUSPICIOUS_RELAY_PATTERN windows by dataset research class",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_local_alerting": {
+  "value": [
+   133,
+   289
+  ],
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (local): [alerting windows, windows]",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_local_relay_bands": {
+  "value": {
+   "at cap (=5.0)": 3,
+   "(0.7,1.0]": 113,
+   "(1.0,2.0]": 8,
+   "(2.0,5.0) below cap": 0
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (local): relay-rule hits by uplink/downlink ratio band",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_local_rule_firing": {
+  "value": {
+   "updownlink_ratio": 124,
+   "beacon_interval": 119
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (local): windows on which each rule fired",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_local_votes_ge123": {
+  "value": [
+   133,
+   110,
+   0
+  ],
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (local): windows with >=1, >=2, >=3 votes",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_local_categories": {
+  "value": {
+   "BENIGN_OR_NO_ALERT": 147,
+   "SUSPICIOUS_RELAY_PATTERN": 124,
+   "SUSPICIOUS_CONVENTIONAL_BOTNET_PATTERN": 9,
+   "INSUFFICIENT_TELEMETRY": 9
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (local): verdict categories",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_local_relay_vs_label": {
+  "value": {
+   "benign_real": 112,
+   "traditional_c2": 10,
+   "traditional_botnet_activity": 2
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (local): SUSPICIOUS_RELAY_PATTERN windows by dataset research class",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_auto_alerting": {
+  "value": [
+   133,
+   289
+  ],
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (auto): [alerting windows, windows]",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_auto_relay_bands": {
+  "value": {
+   "at cap (=5.0)": 3,
+   "(0.7,1.0]": 113,
+   "(1.0,2.0]": 8,
+   "(2.0,5.0) below cap": 0
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (auto): relay-rule hits by uplink/downlink ratio band",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_auto_rule_firing": {
+  "value": {
+   "updownlink_ratio": 124,
+   "beacon_interval": 119
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (auto): windows on which each rule fired",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_auto_votes_ge123": {
+  "value": [
+   133,
+   110,
+   0
+  ],
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (auto): windows with >=1, >=2, >=3 votes",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_auto_categories": {
+  "value": {
+   "BENIGN_OR_NO_ALERT": 147,
+   "SUSPICIOUS_RELAY_PATTERN": 124,
+   "SUSPICIOUS_CONVENTIONAL_BOTNET_PATTERN": 9,
+   "INSUFFICIENT_TELEMETRY": 9
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (auto): verdict categories",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_ctu34_auto_relay_vs_label": {
+  "value": {
+   "benign_real": 112,
+   "traditional_c2": 10,
+   "traditional_botnet_activity": 2
+  },
+  "meaning": "CTU-IoT-Malware-Capture-34-1 (auto): SUSPICIOUS_RELAY_PATTERN windows by dataset research class",
+  "source": "results/reports/relay_false_alarms_r1.json"
+ },
+ "p05_syn_seed42_benign_alert_recorded_label": {
+  "value": [
+   1690,
+   2357,
+   0.717013
+  ],
+  "meaning": "synthetic test seed 42, benign windows (recorded_label): [alerting at >=1 vote, n, rate]",
+  "source": "results/reports/relay_false_alarms_r1.json synthetic_test_seed42"
+ },
+ "p05_syn_seed42_benign_medium_recorded_label": {
+  "value": [
+   725,
+   2357,
+   0.307594
+  ],
+  "meaning": "synthetic test seed 42, benign windows (recorded_label): [MEDIUM or higher, n, rate]",
+  "source": "results/reports/relay_false_alarms_r1.json synthetic_test_seed42"
+ },
+ "p05_syn_seed42_malicious_alert_recorded_label": {
+  "value": [
+   386,
+   403,
+   0.957816
+  ],
+  "meaning": "synthetic test seed 42, malicious windows (recorded_label): [alerting at >=1 vote, n, rate]",
+  "source": "results/reports/relay_false_alarms_r1.json synthetic_test_seed42"
+ },
+ "p05_syn_seed42_benign_alert_true_label": {
+  "value": [
+   1717,
+   2400,
+   0.715417
+  ],
+  "meaning": "synthetic test seed 42, benign windows (true_label): [alerting at >=1 vote, n, rate]",
+  "source": "results/reports/relay_false_alarms_r1.json synthetic_test_seed42"
+ },
+ "p05_syn_seed42_benign_medium_true_label": {
+  "value": [
+   728,
+   2400,
+   0.303333
+  ],
+  "meaning": "synthetic test seed 42, benign windows (true_label): [MEDIUM or higher, n, rate]",
+  "source": "results/reports/relay_false_alarms_r1.json synthetic_test_seed42"
+ },
+ "p05_syn_seed42_malicious_alert_true_label": {
+  "value": [
+   359,
+   360,
+   0.997222
+  ],
+  "meaning": "synthetic test seed 42, malicious windows (true_label): [alerting at >=1 vote, n, rate]",
+  "source": "results/reports/relay_false_alarms_r1.json synthetic_test_seed42"
+ },
+ "p17_proxy_features_zeek_bundle": {
+  "value": [
+   "login_burst_count"
+  ],
+  "meaning": "proxy features on the Zeek bundle source (one, not two)",
+  "source": "src/schema/columns.py K.proxy_features('zeek_bundle')"
+ },
+ "p17_proxy_features_conn_log": {
+  "value": [
+   "rpc_endpoint_ratio",
+   "login_burst_count"
+  ],
+  "meaning": "proxy features on conn.log only",
+  "source": "src/schema/columns.py K.proxy_features('iot23')"
+ },
+ "p17_absence_measured_windows_pre_r1": {
+  "value": [
+   8960,
+   9959
+  ],
+  "meaning": "pre-R1: [windows on which the four zero features were 'measured', total windows] (the absence was on 8,960, not 9,959)",
+  "source": "results/reports/consistency_checks_r1.json"
+ },
+ "p17_test_fpr_Heuristic": {
+  "value": 0.001697,
+  "meaning": "Heuristic: realised test FPR, seed 42, 16 features (recorded label)",
+  "source": "results/reports/model_comparison_r1.json"
+ },
+ "p17_test_fpr_true_Heuristic": {
+  "value": 0.000833,
+  "meaning": "Heuristic: test FPR vs TRUE class, seed 42",
+  "source": "results/reports/model_comparison_r1.json"
+ },
+ "p17_test_fpr_RandomForest": {
+  "value": 0.01188,
+  "meaning": "RandomForest: realised test FPR, seed 42, 16 features (recorded label)",
+  "source": "results/reports/model_comparison_r1.json"
+ },
+ "p17_test_fpr_true_RandomForest": {
+  "value": 0.009167,
+  "meaning": "RandomForest: test FPR vs TRUE class, seed 42",
+  "source": "results/reports/model_comparison_r1.json"
+ },
+ "p17_test_fpr_XGBoost": {
+  "value": 0.014425,
+  "meaning": "XGBoost: realised test FPR, seed 42, 16 features (recorded label)",
+  "source": "results/reports/model_comparison_r1.json"
+ },
+ "p17_test_fpr_true_XGBoost": {
+  "value": 0.011667,
+  "meaning": "XGBoost: test FPR vs TRUE class, seed 42",
+  "source": "results/reports/model_comparison_r1.json"
+ },
+ "p17_test_fpr_base": {
+  "value": [
+   0.008061,
+   19
+  ],
+  "meaning": "base (infection+payload): realised test [FPR, FP], seed 42, recorded label",
+  "source": "results/reports/incremental_value_r1.json"
+ },
+ "p17_test_fpr_true_base": {
+  "value": [
+   0.005417,
+   13
+  ],
+  "meaning": "base (infection+payload): test [FPR, FP] vs TRUE class, seed 42",
+  "source": "results/reports/incremental_value_r1.json"
+ },
+ "p17_test_fpr_res": {
+  "value": [
+   0.010182,
+   24
+  ],
+  "meaning": "base + resolution: realised test [FPR, FP], seed 42, recorded label",
+  "source": "results/reports/incremental_value_r1.json"
+ },
+ "p17_test_fpr_true_res": {
+  "value": [
+   0.0075,
+   18
+  ],
+  "meaning": "base + resolution: test [FPR, FP] vs TRUE class, seed 42",
+  "source": "results/reports/incremental_value_r1.json"
+ },
+ "p17_test_fpr_relay": {
+  "value": [
+   0.011455,
+   27
+  ],
+  "meaning": "base + relay: realised test [FPR, FP], seed 42, recorded label",
+  "source": "results/reports/incremental_value_r1.json"
+ },
+ "p17_test_fpr_true_relay": {
+  "value": [
+   0.00875,
+   21
+  ],
+  "meaning": "base + relay: test [FPR, FP] vs TRUE class, seed 42",
+  "source": "results/reports/incremental_value_r1.json"
+ },
+ "p17_test_fpr_both": {
+  "value": [
+   0.01188,
+   28
+  ],
+  "meaning": "base + resolution + relay: realised test [FPR, FP], seed 42, recorded label",
+  "source": "results/reports/incremental_value_r1.json"
+ },
+ "p17_test_fpr_true_both": {
+  "value": [
+   0.009167,
+   22
+  ],
+  "meaning": "base + resolution + relay: test [FPR, FP] vs TRUE class, seed 42",
+  "source": "results/reports/incremental_value_r1.json"
+ },
+ "old_new_windows": {
+  "value": {
+   "old": 9959,
+   "new": 3828
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): real-track device windows",
+  "source": "results/reports/real_track_r1.json keys p03_pre_r1_windows -> p03_documented_windows"
+ },
+ "old_new_devices": {
+  "value": {
+   "old": 4854,
+   "new": 11
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): real-track distinct device ids",
+  "source": "results/reports/real_track_r1.json keys p03_pre_r1_devices -> p03_documented_devices"
+ },
+ "old_new_capture_device_pairs": {
+  "value": {
+   "old": 4865,
+   "new": 12
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): real-track (capture, device) pairs",
+  "source": "results/reports/real_track_r1.json keys p03_pre_r1_capture_device_pairs -> p03_documented_capture_device_pairs"
+ },
+ "old_new_class_counts": {
+  "value": {
+   "old": {
+    "benign_real": 6996,
+    "traditional_botnet_activity": 2228,
+    "traditional_c2": 735
+   },
+   "new": {
+    "traditional_botnet_activity": 2226,
+    "benign_real": 867,
+    "traditional_c2": 735
+   }
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): windows per class",
+  "source": "results/reports/real_track_r1.json keys p03_pre_r1_class_counts -> p03_documented_class_counts"
+ },
+ "old_new_updownlink_at_cap": {
+  "value": {
+   "old": [
+    1117,
+    3928
+   ],
+   "new": [
+    171,
+    3214
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): uplink/downlink ratio at cap, of measured",
+  "source": "results/reports/real_track_r1.json keys p03_pre_r1_updownlink_at_cap -> p03_documented_updownlink_at_cap"
+ },
+ "old_new_honeypot_alerting": {
+  "value": {
+   "old": [
+    197,
+    246
+   ],
+   "new": [
+    36,
+    61
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): honeypot 5-1 [alerting, windows]",
+  "source": "results/reports/relay_false_alarms_r1.json keys p05_hp_pre_r1_alerting -> p05_hp_documented_alerting"
+ },
+ "old_new_honeypot_relay_bands": {
+  "value": {
+   "old": {
+    "at cap (=5.0)": 160,
+    "(0.7,1.0]": 23,
+    "(1.0,2.0]": 9,
+    "(2.0,5.0) below cap": 4
+   },
+   "new": {
+    "at cap (=5.0)": 0,
+    "(0.7,1.0]": 23,
+    "(1.0,2.0]": 8,
+    "(2.0,5.0) below cap": 4
+   }
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): honeypot relay hits by ratio band",
+  "source": "results/reports/relay_false_alarms_r1.json keys p05_hp_pre_r1_relay_bands -> p05_hp_documented_relay_bands"
+ },
+ "old_new_honeypot_rule_firing": {
+  "value": {
+   "old": {
+    "beacon_interval": 110,
+    "updownlink_ratio": 196
+   },
+   "new": {
+    "updownlink_ratio": 35,
+    "beacon_interval": 1
+   }
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): honeypot per-rule firing counts",
+  "source": "results/reports/relay_false_alarms_r1.json keys p05_hp_pre_r1_rule_firing -> p05_hp_documented_rule_firing"
+ },
+ "old_new_ctu34_alerting": {
+  "value": {
+   "old": [
+    133,
+    289
+   ],
+   "new": [
+    133,
+    288
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): CTU-34-1 [alerting, windows]",
+  "source": "results/reports/relay_false_alarms_r1.json keys p05_ctu34_pre_r1_alerting -> p05_ctu34_documented_alerting"
+ },
+ "old_new_measured_ens_query_rate": {
+  "value": {
+   "old": [
+    8960,
+    0
+   ],
+   "new": [
+    2843,
+    0
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): ens_query_rate: [measured, non-zero] windows",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_ens_query_rate -> p02_documented_ens_query_rate"
+ },
+ "old_new_measured_ens_query_rate_old_unit_nan_fix": {
+  "value": {
+   "old": [
+    8960,
+    0
+   ],
+   "new": [
+    8960,
+    0
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): ens_query_rate: [measured, non-zero], old device rule, R1 NaN fix",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_ens_query_rate -> p02_auto_ens_query_rate"
+ },
+ "old_new_measured_rpc_endpoint_ratio": {
+  "value": {
+   "old": [
+    8960,
+    0
+   ],
+   "new": [
+    127,
+    0
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): rpc_endpoint_ratio: [measured, non-zero] windows",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_rpc_endpoint_ratio -> p02_documented_rpc_endpoint_ratio"
+ },
+ "old_new_measured_rpc_endpoint_ratio_old_unit_nan_fix": {
+  "value": {
+   "old": [
+    8960,
+    0
+   ],
+   "new": [
+    127,
+    0
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): rpc_endpoint_ratio: [measured, non-zero], old device rule, R1 NaN fix",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_rpc_endpoint_ratio -> p02_auto_rpc_endpoint_ratio"
+ },
+ "old_new_measured_resolution_entropy": {
+  "value": {
+   "old": [
+    564,
+    561
+   ],
+   "new": [
+    444,
+    444
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): resolution_entropy: [measured, non-zero] windows",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_resolution_entropy -> p02_documented_resolution_entropy"
+ },
+ "old_new_measured_resolution_entropy_old_unit_nan_fix": {
+  "value": {
+   "old": [
+    564,
+    561
+   ],
+   "new": [
+    564,
+    561
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): resolution_entropy: [measured, non-zero], old device rule, R1 NaN fix",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_resolution_entropy -> p02_auto_resolution_entropy"
+ },
+ "old_new_measured_serverlist_pull": {
+  "value": {
+   "old": [
+    8960,
+    0
+   ],
+   "new": [
+    2843,
+    0
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): serverlist_pull: [measured, non-zero] windows",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_serverlist_pull -> p02_documented_serverlist_pull"
+ },
+ "old_new_measured_serverlist_pull_old_unit_nan_fix": {
+  "value": {
+   "old": [
+    8960,
+    0
+   ],
+   "new": [
+    8960,
+    0
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): serverlist_pull: [measured, non-zero], old device rule, R1 NaN fix",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_serverlist_pull -> p02_auto_serverlist_pull"
+ },
+ "old_new_measured_bidir_flow_duration": {
+  "value": {
+   "old": [
+    9959,
+    2952
+   ],
+   "new": [
+    3828,
+    2936
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): bidir_flow_duration: [measured, non-zero] windows",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_bidir_flow_duration -> p02_documented_bidir_flow_duration"
+ },
+ "old_new_measured_bidir_flow_duration_old_unit_nan_fix": {
+  "value": {
+   "old": [
+    9959,
+    2952
+   ],
+   "new": [
+    9959,
+    2952
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): bidir_flow_duration: [measured, non-zero], old device rule, R1 NaN fix",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_bidir_flow_duration -> p02_auto_bidir_flow_duration"
+ },
+ "old_new_measured_flow_fanout": {
+  "value": {
+   "old": [
+    9959,
+    2952
+   ],
+   "new": [
+    3828,
+    2936
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): flow_fanout: [measured, non-zero] windows",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_flow_fanout -> p02_documented_flow_fanout"
+ },
+ "old_new_measured_flow_fanout_old_unit_nan_fix": {
+  "value": {
+   "old": [
+    9959,
+    2952
+   ],
+   "new": [
+    9959,
+    2952
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): flow_fanout: [measured, non-zero], old device rule, R1 NaN fix",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_flow_fanout -> p02_auto_flow_fanout"
+ },
+ "old_new_measured_upnp_addportmapping": {
+  "value": {
+   "old": [
+    8960,
+    0
+   ],
+   "new": [
+    2843,
+    0
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): upnp_addportmapping: [measured, non-zero] windows",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_upnp_addportmapping -> p02_documented_upnp_addportmapping"
+ },
+ "old_new_measured_upnp_addportmapping_old_unit_nan_fix": {
+  "value": {
+   "old": [
+    8960,
+    0
+   ],
+   "new": [
+    8960,
+    0
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): upnp_addportmapping: [measured, non-zero], old device rule, R1 NaN fix",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_upnp_addportmapping -> p02_auto_upnp_addportmapping"
+ },
+ "old_new_measured_updownlink_ratio": {
+  "value": {
+   "old": [
+    3928,
+    3912
+   ],
+   "new": [
+    3214,
+    2956
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): updownlink_ratio: [measured, non-zero] windows",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_updownlink_ratio -> p02_documented_updownlink_ratio"
+ },
+ "old_new_measured_updownlink_ratio_old_unit_nan_fix": {
+  "value": {
+   "old": [
+    3928,
+    3912
+   ],
+   "new": [
+    3928,
+    3912
+   ]
+  },
+  "meaning": "OLD (pre-R1) -> NEW (R1): updownlink_ratio: [measured, non-zero], old device rule, R1 NaN fix",
+  "source": "results/reports/real_track_r1.json keys p02_pre_r1_updownlink_ratio -> p02_auto_updownlink_ratio"
+ },
+ "r2_upload_documented_devices": {
+  "value": 1,
+  "meaning": "upload path, documented unit (scenario id CTU-Honeypot-Capture-5-1 -> README device 192.168.2.3): devices scored",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_documented_windows": {
+  "value": 61,
+  "meaning": "upload path, documented unit (scenario id CTU-Honeypot-Capture-5-1 -> README device 192.168.2.3): windows",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_documented_alerting": {
+  "value": 36,
+  "meaning": "upload path, documented unit (scenario id CTU-Honeypot-Capture-5-1 -> README device 192.168.2.3): alerting windows (>= 1 vote)",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_documented_low": {
+  "value": 36,
+  "meaning": "upload path, documented unit (scenario id CTU-Honeypot-Capture-5-1 -> README device 192.168.2.3): alerting windows at LOW",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_documented_medium": {
+  "value": 0,
+  "meaning": "upload path, documented unit (scenario id CTU-Honeypot-Capture-5-1 -> README device 192.168.2.3): alerting windows at MEDIUM",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_documented_high": {
+  "value": 0,
+  "meaning": "upload path, documented unit (scenario id CTU-Honeypot-Capture-5-1 -> README device 192.168.2.3): alerting windows at HIGH",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_documented_queued_alerts": {
+  "value": 2,
+  "meaning": "upload path, documented unit (scenario id CTU-Honeypot-Capture-5-1 -> README device 192.168.2.3): alert rows after deduplication (device, category, ruleset, 24 h)",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_documented_insufficient": {
+  "value": 25,
+  "meaning": "upload path, documented unit (scenario id CTU-Honeypot-Capture-5-1 -> README device 192.168.2.3): windows reported INSUFFICIENT_TELEMETRY",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_documented_relay_hits": {
+  "value": 35,
+  "meaning": "upload path, documented unit (scenario id CTU-Honeypot-Capture-5-1 -> README device 192.168.2.3): up/down ratio rule firings",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_documented_beacon_hits": {
+  "value": 1,
+  "meaning": "upload path, documented unit (scenario id CTU-Honeypot-Capture-5-1 -> README device 192.168.2.3): beacon rule firings",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_documented_relay_at_cap": {
+  "value": 0,
+  "meaning": "upload path, documented unit (scenario id CTU-Honeypot-Capture-5-1 -> README device 192.168.2.3): relay hits at the 5.0 cap",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_rfc1918_devices": {
+  "value": 10,
+  "meaning": "upload path, strict RFC 1918 fallback (no recognised scenario): devices scored",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_rfc1918_windows": {
+  "value": 101,
+  "meaning": "upload path, strict RFC 1918 fallback (no recognised scenario): windows",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_rfc1918_alerting": {
+  "value": 69,
+  "meaning": "upload path, strict RFC 1918 fallback (no recognised scenario): alerting windows (>= 1 vote)",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_rfc1918_low": {
+  "value": 53,
+  "meaning": "upload path, strict RFC 1918 fallback (no recognised scenario): alerting windows at LOW",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_rfc1918_medium": {
+  "value": 16,
+  "meaning": "upload path, strict RFC 1918 fallback (no recognised scenario): alerting windows at MEDIUM",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_rfc1918_high": {
+  "value": 0,
+  "meaning": "upload path, strict RFC 1918 fallback (no recognised scenario): alerting windows at HIGH",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_rfc1918_queued_alerts": {
+  "value": 10,
+  "meaning": "upload path, strict RFC 1918 fallback (no recognised scenario): alert rows after deduplication (device, category, ruleset, 24 h)",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_rfc1918_insufficient": {
+  "value": 32,
+  "meaning": "upload path, strict RFC 1918 fallback (no recognised scenario): windows reported INSUFFICIENT_TELEMETRY",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_rfc1918_relay_hits": {
+  "value": 68,
+  "meaning": "upload path, strict RFC 1918 fallback (no recognised scenario): up/down ratio rule firings",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_rfc1918_beacon_hits": {
+  "value": 17,
+  "meaning": "upload path, strict RFC 1918 fallback (no recognised scenario): beacon rule firings",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_rfc1918_relay_at_cap": {
+  "value": 33,
+  "meaning": "upload path, strict RFC 1918 fallback (no recognised scenario): relay hits at the 5.0 cap",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_broad_devices": {
+  "value": 24,
+  "meaning": "upload path with the pre-revision broad is_private device set (historical): devices scored",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_broad_windows": {
+  "value": 246,
+  "meaning": "upload path with the pre-revision broad is_private device set (historical): windows",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_broad_alerting": {
+  "value": 197,
+  "meaning": "upload path with the pre-revision broad is_private device set (historical): alerting windows (>= 1 vote)",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_broad_low": {
+  "value": 88,
+  "meaning": "upload path with the pre-revision broad is_private device set (historical): alerting windows at LOW",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_broad_medium": {
+  "value": 109,
+  "meaning": "upload path with the pre-revision broad is_private device set (historical): alerting windows at MEDIUM",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_broad_high": {
+  "value": 0,
+  "meaning": "upload path with the pre-revision broad is_private device set (historical): alerting windows at HIGH",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_broad_queued_alerts": {
+  "value": 23,
+  "meaning": "upload path with the pre-revision broad is_private device set (historical): alert rows after deduplication (device, category, ruleset, 24 h)",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_broad_insufficient": {
+  "value": 49,
+  "meaning": "upload path with the pre-revision broad is_private device set (historical): windows reported INSUFFICIENT_TELEMETRY",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_broad_relay_hits": {
+  "value": 196,
+  "meaning": "upload path with the pre-revision broad is_private device set (historical): up/down ratio rule firings",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_broad_beacon_hits": {
+  "value": 110,
+  "meaning": "upload path with the pre-revision broad is_private device set (historical): beacon rule firings",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_upload_broad_relay_at_cap": {
+  "value": 160,
+  "meaning": "upload path with the pre-revision broad is_private device set (historical): relay hits at the 5.0 cap",
+  "source": "results/reports/upload_device_unit_r2.json (scripts/revision_r2_analysis.py upload; src.api.pipeline.run_pipeline on CTU-Honeypot-Capture-5-1 bro/conn.log.labeled, source op_zeek)"
+ },
+ "r2_dns_dns_records_all_hosts": {
+  "value": 9203,
+  "meaning": "dns.log query records, all hosts, 12 bundles (diagnostic only; not a feature)",
+  "source": "results/reports/dns_gateway_diagnostic_r2.json (scripts/revision_r2_analysis.py dns; 12 bundle dns.log files)"
+ },
+ "r2_dns_dns_records_device": {
+  "value": 8522,
+  "meaning": "dns.log query records originated by the documented devices (diagnostic only; not a feature)",
+  "source": "results/reports/dns_gateway_diagnostic_r2.json (scripts/revision_r2_analysis.py dns; 12 bundle dns.log files)"
+ },
+ "r2_dns_gateway_matches_all_hosts": {
+  "value": 0,
+  "meaning": "dns.log queries naming a listed gateway or a subdomain, all hosts (diagnostic only; not a feature)",
+  "source": "results/reports/dns_gateway_diagnostic_r2.json (scripts/revision_r2_analysis.py dns; 12 bundle dns.log files)"
+ },
+ "r2_dns_gateway_matches_device": {
+  "value": 0,
+  "meaning": "dns.log queries naming a listed gateway, documented devices (diagnostic only; not a feature)",
+  "source": "results/reports/dns_gateway_diagnostic_r2.json (scripts/revision_r2_analysis.py dns; 12 bundle dns.log files)"
+ },
+ "r2_dns_configured_tld_suffix_all_hosts": {
+  "value": 0,
+  "meaning": "dns.log queries ending in .eth/.sol/.crypto/.bit, all hosts (diagnostic only; not a feature)",
+  "source": "results/reports/dns_gateway_diagnostic_r2.json (scripts/revision_r2_analysis.py dns; 12 bundle dns.log files)"
+ },
+ "r2_dns_configured_tld_suffix_device": {
+  "value": 0,
+  "meaning": "dns.log queries ending in a configured blockchain suffix, documented devices (diagnostic only; not a feature)",
+  "source": "results/reports/dns_gateway_diagnostic_r2.json (scripts/revision_r2_analysis.py dns; 12 bundle dns.log files)"
+ },
+ "r2_dns_wide_alt_root_suffix_all_hosts": {
+  "value": 0,
+  "meaning": "dns.log queries ending in .eth/.sol/.crypto/.bit/.bazar/.lib/.emc/.coin, all hosts (diagnostic only; not a feature)",
+  "source": "results/reports/dns_gateway_diagnostic_r2.json (scripts/revision_r2_analysis.py dns; 12 bundle dns.log files)"
+ },
+ "r2_dns_device_windows_with_dns_query": {
+  "value": 444,
+  "meaning": "documented-device observation windows with >= 1 device-originated DNS query (diagnostic only; not a feature)",
+  "source": "results/reports/dns_gateway_diagnostic_r2.json (scripts/revision_r2_analysis.py dns; 12 bundle dns.log files)"
+ },
+ "r2_ctu34_c2_class_windows": {
+  "value": 160,
+  "meaning": "CTU-34-1 windows of research class traditional_c2",
+  "source": "results/reports/ctu34_crosstab_r2.json (scripts/revision_r2_analysis.py ctu34; documented unit, engine at >= 1 vote)"
+ },
+ "r2_ctu34_c2_class_no_alert": {
+  "value": 146,
+  "meaning": "CTU-34-1 C2-class windows with no alert (BENIGN_OR_NO_ALERT)",
+  "source": "results/reports/ctu34_crosstab_r2.json (scripts/revision_r2_analysis.py ctu34; documented unit, engine at >= 1 vote)"
+ },
+ "r2_ctu34_c2_class_relay": {
+  "value": 10,
+  "meaning": "CTU-34-1 C2-class windows alerting as relay pattern",
+  "source": "results/reports/ctu34_crosstab_r2.json (scripts/revision_r2_analysis.py ctu34; documented unit, engine at >= 1 vote)"
+ },
+ "r2_ctu34_c2_class_conventional": {
+  "value": 4,
+  "meaning": "CTU-34-1 C2-class windows alerting as conventional pattern",
+  "source": "results/reports/ctu34_crosstab_r2.json (scripts/revision_r2_analysis.py ctu34; documented unit, engine at >= 1 vote)"
+ },
+ "r2_ctu34_relay_research_c2": {
+  "value": 10,
+  "meaning": "CTU-34-1 relay-pattern windows of research class C2",
+  "source": "results/reports/ctu34_crosstab_r2.json (scripts/revision_r2_analysis.py ctu34; documented unit, engine at >= 1 vote)"
+ },
+ "r2_ctu34_relay_research_activity": {
+  "value": 2,
+  "meaning": "CTU-34-1 relay-pattern windows of research class botnet activity",
+  "source": "results/reports/ctu34_crosstab_r2.json (scripts/revision_r2_analysis.py ctu34; documented unit, engine at >= 1 vote)"
+ },
+ "r2_ctu34_relay_research_benign": {
+  "value": 112,
+  "meaning": "CTU-34-1 relay-pattern windows of research class benign",
+  "source": "results/reports/ctu34_crosstab_r2.json (scripts/revision_r2_analysis.py ctu34; documented unit, engine at >= 1 vote)"
+ },
+ "r2_ctu34_relay_label_cc": {
+  "value": 9,
+  "meaning": "CTU-34-1 relay-pattern windows whose stored original_label is Malicious|C&C",
+  "source": "results/reports/ctu34_crosstab_r2.json (scripts/revision_r2_analysis.py ctu34; documented unit, engine at >= 1 vote)"
+ },
+ "r2_ctu34_relay_label_portscan": {
+  "value": 3,
+  "meaning": "CTU-34-1 relay-pattern windows whose stored original_label is PartOfAHorizontalPortScan",
+  "source": "results/reports/ctu34_crosstab_r2.json (scripts/revision_r2_analysis.py ctu34; documented unit, engine at >= 1 vote)"
+ },
+ "r2_ctu34_mixed_windows": {
+  "value": 1,
+  "meaning": "CTU-34-1 C2-class windows whose stored label is not C&C",
+  "source": "results/reports/ctu34_crosstab_r2.json (scripts/revision_r2_analysis.py ctu34; documented unit, engine at >= 1 vote)"
+ },
+ "r2_ctu34_mixed_cc_flows": {
+  "value": 7,
+  "meaning": "flows labelled C&C in the mixed window",
+  "source": "results/reports/ctu34_crosstab_r2.json (scripts/revision_r2_analysis.py ctu34; documented unit, engine at >= 1 vote)"
+ },
+ "r2_ctu34_mixed_portscan_flows": {
+  "value": 1,
+  "meaning": "flows labelled port scan in the mixed window (its first malicious flow)",
+  "source": "results/reports/ctu34_crosstab_r2.json (scripts/revision_r2_analysis.py ctu34; documented unit, engine at >= 1 vote)"
+ },
+ "r2_ctu34_mixed_benign_flows": {
+  "value": 6,
+  "meaning": "benign flows in the mixed window",
+  "source": "results/reports/ctu34_crosstab_r2.json (scripts/revision_r2_analysis.py ctu34; documented unit, engine at >= 1 vote)"
+ },
+ "r2_tls_windows_echo": {
+  "value": 43,
+  "meaning": "Echo windows with >= 1 ssl.log record (documented unit)",
+  "source": "results/reports/verify_items_r2.json (scripts/revision_r2_analysis.py verify; from real_track_bundles_r1.json and relay_false_alarms_r1.json)"
+ },
+ "r2_tls_records_echo": {
+  "value": 86,
+  "meaning": "Echo ssl.log records in device windows",
+  "source": "results/reports/verify_items_r2.json (scripts/revision_r2_analysis.py verify; from real_track_bundles_r1.json and relay_false_alarms_r1.json)"
+ },
+ "r2_tls_windows_infected": {
+  "value": 1,
+  "meaning": "infected-device windows with >= 1 ssl.log record (42-1 only)",
+  "source": "results/reports/verify_items_r2.json (scripts/revision_r2_analysis.py verify; from real_track_bundles_r1.json and relay_false_alarms_r1.json)"
+ },
+ "r2_tls_records_infected": {
+  "value": 2,
+  "meaning": "infected-device ssl.log records (42-1, SNI present)",
+  "source": "results/reports/verify_items_r2.json (scripts/revision_r2_analysis.py verify; from real_track_bundles_r1.json and relay_false_alarms_r1.json)"
+ },
+ "r2_named_session_windows_echo": {
+  "value": 61,
+  "meaning": "Echo windows with a named TLS/HTTP session",
+  "source": "results/reports/verify_items_r2.json (scripts/revision_r2_analysis.py verify; from real_track_bundles_r1.json and relay_false_alarms_r1.json)"
+ },
+ "r2_named_session_windows_infected": {
+  "value": 66,
+  "meaning": "infected-device windows with a named TLS/HTTP session",
+  "source": "results/reports/verify_items_r2.json (scripts/revision_r2_analysis.py verify; from real_track_bundles_r1.json and relay_false_alarms_r1.json)"
+ },
+ "r2_named_session_windows_infected_http_only": {
+  "value": 65,
+  "meaning": "infected-device named-session windows without any ssl.log record (= 66 - 1; the one TLS window carries SNI maper.info, checked in data/zeek/CTU-IoT-Malware-Capture-42-1/ssl.log)",
+  "source": "results/reports/verify_items_r2.json (scripts/revision_r2_analysis.py verify; from real_track_bundles_r1.json and relay_false_alarms_r1.json)"
+ },
+ "r2_echo_relay_hits": {
+  "value": 35,
+  "meaning": "Echo relay-rule hits, documented unit",
+  "source": "results/reports/verify_items_r2.json (scripts/revision_r2_analysis.py verify; from real_track_bundles_r1.json and relay_false_alarms_r1.json)"
+ },
+ "r2_echo_relay_near_symmetric": {
+  "value": 23,
+  "meaning": "Echo relay hits with ratio in (0.7, 1.0]",
+  "source": "results/reports/verify_items_r2.json (scripts/revision_r2_analysis.py verify; from real_track_bundles_r1.json and relay_false_alarms_r1.json)"
+ },
+ "r2_echo_relay_above_1": {
+  "value": 12,
+  "meaning": "Echo relay hits with ratio above 1.0 (most that one-sidedness can explain)",
+  "source": "results/reports/verify_items_r2.json (scripts/revision_r2_analysis.py verify; from real_track_bundles_r1.json and relay_false_alarms_r1.json)"
+ },
+ "r2_ctu34_relay_hits": {
+  "value": 124,
+  "meaning": "CTU-34-1 relay-rule hits, documented unit",
+  "source": "results/reports/verify_items_r2.json (scripts/revision_r2_analysis.py verify; from real_track_bundles_r1.json and relay_false_alarms_r1.json)"
+ },
+ "r2_ctu34_relay_near_symmetric": {
+  "value": 113,
+  "meaning": "CTU-34-1 relay hits with ratio in (0.7, 1.0]",
+  "source": "results/reports/verify_items_r2.json (scripts/revision_r2_analysis.py verify; from real_track_bundles_r1.json and relay_false_alarms_r1.json)"
+ },
+ "r2_lb_s42_base_tp_true": {
+  "value": 297,
+  "meaning": "0.1% budget, seed 42, base (infection+payload): TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_base_tp_recorded": {
+  "value": 292,
+  "meaning": "0.1% budget, seed 42, base (infection+payload): TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_base_recall_true": {
+  "value": 0.825,
+  "meaning": "0.1% budget, seed 42, base (infection+payload): recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_base_recall_recorded": {
+  "value": 0.724566,
+  "meaning": "0.1% budget, seed 42, base (infection+payload): recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_base_test_fpr_recorded": {
+  "value": 0.002121,
+  "meaning": "0.1% budget, seed 42, base (infection+payload): realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_base_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 42, base (infection+payload): realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_res_tp_true": {
+  "value": 258,
+  "meaning": "0.1% budget, seed 42, base + resolution: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_res_tp_recorded": {
+  "value": 253,
+  "meaning": "0.1% budget, seed 42, base + resolution: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_res_recall_true": {
+  "value": 0.716667,
+  "meaning": "0.1% budget, seed 42, base + resolution: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_res_recall_recorded": {
+  "value": 0.627792,
+  "meaning": "0.1% budget, seed 42, base + resolution: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_res_test_fpr_recorded": {
+  "value": 0.002121,
+  "meaning": "0.1% budget, seed 42, base + resolution: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_res_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 42, base + resolution: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_relay_tp_true": {
+  "value": 314,
+  "meaning": "0.1% budget, seed 42, base + relay: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_relay_tp_recorded": {
+  "value": 308,
+  "meaning": "0.1% budget, seed 42, base + relay: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_relay_recall_true": {
+  "value": 0.872222,
+  "meaning": "0.1% budget, seed 42, base + relay: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_relay_recall_recorded": {
+  "value": 0.764268,
+  "meaning": "0.1% budget, seed 42, base + relay: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_relay_test_fpr_recorded": {
+  "value": 0.002546,
+  "meaning": "0.1% budget, seed 42, base + relay: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_relay_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 42, base + relay: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_both_tp_true": {
+  "value": 325,
+  "meaning": "0.1% budget, seed 42, base + resolution + relay: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_both_tp_recorded": {
+  "value": 319,
+  "meaning": "0.1% budget, seed 42, base + resolution + relay: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_both_recall_true": {
+  "value": 0.902778,
+  "meaning": "0.1% budget, seed 42, base + resolution + relay: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_both_recall_recorded": {
+  "value": 0.791563,
+  "meaning": "0.1% budget, seed 42, base + resolution + relay: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_both_test_fpr_recorded": {
+  "value": 0.00297,
+  "meaning": "0.1% budget, seed 42, base + resolution + relay: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_both_test_fpr_true": {
+  "value": 0.000417,
+  "meaning": "0.1% budget, seed 42, base + resolution + relay: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_delta_true_res": {
+  "value": [
+   -0.108333,
+   -0.145011,
+   -0.073675
+  ],
+  "meaning": "0.1% budget, seed 42: recall difference base + resolution minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_delta_recorded_res": {
+  "value": [
+   -0.096774,
+   -0.12953,
+   -0.064927
+  ],
+  "meaning": "0.1% budget, seed 42: recall difference base + resolution minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_delta_true_relay": {
+  "value": [
+   0.047222,
+   0.023252,
+   0.077777
+  ],
+  "meaning": "0.1% budget, seed 42: recall difference base + relay minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_delta_recorded_relay": {
+  "value": [
+   0.039702,
+   0.016665,
+   0.066356
+  ],
+  "meaning": "0.1% budget, seed 42: recall difference base + relay minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_delta_true_both": {
+  "value": [
+   0.077778,
+   0.052625,
+   0.108008
+  ],
+  "meaning": "0.1% budget, seed 42: recall difference base + resolution + relay minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s42_delta_recorded_both": {
+  "value": [
+   0.066997,
+   0.044869,
+   0.092502
+  ],
+  "meaning": "0.1% budget, seed 42: recall difference base + resolution + relay minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_base_tp_true": {
+  "value": 312,
+  "meaning": "0.1% budget, seed 7, base (infection+payload): TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_base_tp_recorded": {
+  "value": 307,
+  "meaning": "0.1% budget, seed 7, base (infection+payload): TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_base_recall_true": {
+  "value": 0.866667,
+  "meaning": "0.1% budget, seed 7, base (infection+payload): recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_base_recall_recorded": {
+  "value": 0.777215,
+  "meaning": "0.1% budget, seed 7, base (infection+payload): recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_base_test_fpr_recorded": {
+  "value": 0.002537,
+  "meaning": "0.1% budget, seed 7, base (infection+payload): realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_base_test_fpr_true": {
+  "value": 0.000417,
+  "meaning": "0.1% budget, seed 7, base (infection+payload): realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_res_tp_true": {
+  "value": 277,
+  "meaning": "0.1% budget, seed 7, base + resolution: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_res_tp_recorded": {
+  "value": 273,
+  "meaning": "0.1% budget, seed 7, base + resolution: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_res_recall_true": {
+  "value": 0.769444,
+  "meaning": "0.1% budget, seed 7, base + resolution: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_res_recall_recorded": {
+  "value": 0.691139,
+  "meaning": "0.1% budget, seed 7, base + resolution: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_res_test_fpr_recorded": {
+  "value": 0.001691,
+  "meaning": "0.1% budget, seed 7, base + resolution: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_res_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 7, base + resolution: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_relay_tp_true": {
+  "value": 290,
+  "meaning": "0.1% budget, seed 7, base + relay: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_relay_tp_recorded": {
+  "value": 284,
+  "meaning": "0.1% budget, seed 7, base + relay: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_relay_recall_true": {
+  "value": 0.805556,
+  "meaning": "0.1% budget, seed 7, base + relay: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_relay_recall_recorded": {
+  "value": 0.718987,
+  "meaning": "0.1% budget, seed 7, base + relay: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_relay_test_fpr_recorded": {
+  "value": 0.002537,
+  "meaning": "0.1% budget, seed 7, base + relay: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_relay_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 7, base + relay: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_both_tp_true": {
+  "value": 272,
+  "meaning": "0.1% budget, seed 7, base + resolution + relay: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_both_tp_recorded": {
+  "value": 266,
+  "meaning": "0.1% budget, seed 7, base + resolution + relay: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_both_recall_true": {
+  "value": 0.755556,
+  "meaning": "0.1% budget, seed 7, base + resolution + relay: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_both_recall_recorded": {
+  "value": 0.673418,
+  "meaning": "0.1% budget, seed 7, base + resolution + relay: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_both_test_fpr_recorded": {
+  "value": 0.002537,
+  "meaning": "0.1% budget, seed 7, base + resolution + relay: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_both_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 7, base + resolution + relay: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_delta_true_res": {
+  "value": [
+   -0.097223,
+   -0.15658,
+   -0.047802
+  ],
+  "meaning": "0.1% budget, seed 7: recall difference base + resolution minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_delta_recorded_res": {
+  "value": [
+   -0.086076,
+   -0.141395,
+   -0.042133
+  ],
+  "meaning": "0.1% budget, seed 7: recall difference base + resolution minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_delta_true_relay": {
+  "value": [
+   -0.061111,
+   -0.096972,
+   -0.030303
+  ],
+  "meaning": "0.1% budget, seed 7: recall difference base + relay minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_delta_recorded_relay": {
+  "value": [
+   -0.058228,
+   -0.08709,
+   -0.031008
+  ],
+  "meaning": "0.1% budget, seed 7: recall difference base + relay minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_delta_true_both": {
+  "value": [
+   -0.111111,
+   -0.17097,
+   -0.062061
+  ],
+  "meaning": "0.1% budget, seed 7: recall difference base + resolution + relay minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s7_delta_recorded_both": {
+  "value": [
+   -0.103797,
+   -0.154759,
+   -0.060357
+  ],
+  "meaning": "0.1% budget, seed 7: recall difference base + resolution + relay minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_base_tp_true": {
+  "value": 298,
+  "meaning": "0.1% budget, seed 123, base (infection+payload): TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_base_tp_recorded": {
+  "value": 293,
+  "meaning": "0.1% budget, seed 123, base (infection+payload): TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_base_recall_true": {
+  "value": 0.827778,
+  "meaning": "0.1% budget, seed 123, base (infection+payload): recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_base_recall_recorded": {
+  "value": 0.739899,
+  "meaning": "0.1% budget, seed 123, base (infection+payload): recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_base_test_fpr_recorded": {
+  "value": 0.002115,
+  "meaning": "0.1% budget, seed 123, base (infection+payload): realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_base_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 123, base (infection+payload): realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_res_tp_true": {
+  "value": 319,
+  "meaning": "0.1% budget, seed 123, base + resolution: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_res_tp_recorded": {
+  "value": 314,
+  "meaning": "0.1% budget, seed 123, base + resolution: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_res_recall_true": {
+  "value": 0.886111,
+  "meaning": "0.1% budget, seed 123, base + resolution: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_res_recall_recorded": {
+  "value": 0.792929,
+  "meaning": "0.1% budget, seed 123, base + resolution: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_res_test_fpr_recorded": {
+  "value": 0.002115,
+  "meaning": "0.1% budget, seed 123, base + resolution: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_res_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 123, base + resolution: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_relay_tp_true": {
+  "value": 299,
+  "meaning": "0.1% budget, seed 123, base + relay: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_relay_tp_recorded": {
+  "value": 294,
+  "meaning": "0.1% budget, seed 123, base + relay: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_relay_recall_true": {
+  "value": 0.830556,
+  "meaning": "0.1% budget, seed 123, base + relay: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_relay_recall_recorded": {
+  "value": 0.742424,
+  "meaning": "0.1% budget, seed 123, base + relay: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_relay_test_fpr_recorded": {
+  "value": 0.002115,
+  "meaning": "0.1% budget, seed 123, base + relay: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_relay_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 123, base + relay: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_both_tp_true": {
+  "value": 331,
+  "meaning": "0.1% budget, seed 123, base + resolution + relay: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_both_tp_recorded": {
+  "value": 326,
+  "meaning": "0.1% budget, seed 123, base + resolution + relay: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_both_recall_true": {
+  "value": 0.919444,
+  "meaning": "0.1% budget, seed 123, base + resolution + relay: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_both_recall_recorded": {
+  "value": 0.823232,
+  "meaning": "0.1% budget, seed 123, base + resolution + relay: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_both_test_fpr_recorded": {
+  "value": 0.002115,
+  "meaning": "0.1% budget, seed 123, base + resolution + relay: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_both_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 123, base + resolution + relay: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_delta_true_res": {
+  "value": [
+   0.058333,
+   0.030549,
+   0.091148
+  ],
+  "meaning": "0.1% budget, seed 123: recall difference base + resolution minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_delta_recorded_res": {
+  "value": [
+   0.05303,
+   0.027331,
+   0.081548
+  ],
+  "meaning": "0.1% budget, seed 123: recall difference base + resolution minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_delta_true_relay": {
+  "value": [
+   0.002778,
+   -0.017248,
+   0.023335
+  ],
+  "meaning": "0.1% budget, seed 123: recall difference base + relay minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_delta_recorded_relay": {
+  "value": [
+   0.002525,
+   -0.015626,
+   0.021149
+  ],
+  "meaning": "0.1% budget, seed 123: recall difference base + relay minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_delta_true_both": {
+  "value": [
+   0.091666,
+   0.051513,
+   0.1412
+  ],
+  "meaning": "0.1% budget, seed 123: recall difference base + resolution + relay minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s123_delta_recorded_both": {
+  "value": [
+   0.083333,
+   0.046391,
+   0.127955
+  ],
+  "meaning": "0.1% budget, seed 123: recall difference base + resolution + relay minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_base_tp_true": {
+  "value": 146,
+  "meaning": "0.1% budget, seed 2024, base (infection+payload): TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_base_tp_recorded": {
+  "value": 145,
+  "meaning": "0.1% budget, seed 2024, base (infection+payload): TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_base_recall_true": {
+  "value": 0.405556,
+  "meaning": "0.1% budget, seed 2024, base (infection+payload): recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_base_recall_recorded": {
+  "value": 0.349398,
+  "meaning": "0.1% budget, seed 2024, base (infection+payload): recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_base_test_fpr_recorded": {
+  "value": 0.000426,
+  "meaning": "0.1% budget, seed 2024, base (infection+payload): realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_base_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 2024, base (infection+payload): realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_res_tp_true": {
+  "value": 42,
+  "meaning": "0.1% budget, seed 2024, base + resolution: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_res_tp_recorded": {
+  "value": 42,
+  "meaning": "0.1% budget, seed 2024, base + resolution: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_res_recall_true": {
+  "value": 0.116667,
+  "meaning": "0.1% budget, seed 2024, base + resolution: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_res_recall_recorded": {
+  "value": 0.101205,
+  "meaning": "0.1% budget, seed 2024, base + resolution: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_res_test_fpr_recorded": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 2024, base + resolution: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_res_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 2024, base + resolution: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_relay_tp_true": {
+  "value": 55,
+  "meaning": "0.1% budget, seed 2024, base + relay: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_relay_tp_recorded": {
+  "value": 55,
+  "meaning": "0.1% budget, seed 2024, base + relay: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_relay_recall_true": {
+  "value": 0.152778,
+  "meaning": "0.1% budget, seed 2024, base + relay: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_relay_recall_recorded": {
+  "value": 0.13253,
+  "meaning": "0.1% budget, seed 2024, base + relay: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_relay_test_fpr_recorded": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 2024, base + relay: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_relay_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 2024, base + relay: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_both_tp_true": {
+  "value": 41,
+  "meaning": "0.1% budget, seed 2024, base + resolution + relay: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_both_tp_recorded": {
+  "value": 41,
+  "meaning": "0.1% budget, seed 2024, base + resolution + relay: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_both_recall_true": {
+  "value": 0.113889,
+  "meaning": "0.1% budget, seed 2024, base + resolution + relay: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_both_recall_recorded": {
+  "value": 0.098795,
+  "meaning": "0.1% budget, seed 2024, base + resolution + relay: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_both_test_fpr_recorded": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 2024, base + resolution + relay: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_both_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 2024, base + resolution + relay: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_delta_true_res": {
+  "value": [
+   -0.288889,
+   -0.351517,
+   -0.226297
+  ],
+  "meaning": "0.1% budget, seed 2024: recall difference base + resolution minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_delta_recorded_res": {
+  "value": [
+   -0.248193,
+   -0.300397,
+   -0.191891
+  ],
+  "meaning": "0.1% budget, seed 2024: recall difference base + resolution minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_delta_true_relay": {
+  "value": [
+   -0.252778,
+   -0.317144,
+   -0.189165
+  ],
+  "meaning": "0.1% budget, seed 2024: recall difference base + relay minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_delta_recorded_relay": {
+  "value": [
+   -0.216868,
+   -0.27319,
+   -0.161761
+  ],
+  "meaning": "0.1% budget, seed 2024: recall difference base + relay minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_delta_true_both": {
+  "value": [
+   -0.291667,
+   -0.362071,
+   -0.219986
+  ],
+  "meaning": "0.1% budget, seed 2024: recall difference base + resolution + relay minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s2024_delta_recorded_both": {
+  "value": [
+   -0.250603,
+   -0.311622,
+   -0.188426
+  ],
+  "meaning": "0.1% budget, seed 2024: recall difference base + resolution + relay minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_base_tp_true": {
+  "value": 0,
+  "meaning": "0.1% budget, seed 99, base (infection+payload): TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_base_tp_recorded": {
+  "value": 0,
+  "meaning": "0.1% budget, seed 99, base (infection+payload): TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_base_recall_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 99, base (infection+payload): recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_base_recall_recorded": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 99, base (infection+payload): recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_base_test_fpr_recorded": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 99, base (infection+payload): realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_base_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 99, base (infection+payload): realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_res_tp_true": {
+  "value": 112,
+  "meaning": "0.1% budget, seed 99, base + resolution: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_res_tp_recorded": {
+  "value": 111,
+  "meaning": "0.1% budget, seed 99, base + resolution: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_res_recall_true": {
+  "value": 0.311111,
+  "meaning": "0.1% budget, seed 99, base + resolution: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_res_recall_recorded": {
+  "value": 0.272727,
+  "meaning": "0.1% budget, seed 99, base + resolution: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_res_test_fpr_recorded": {
+  "value": 0.000425,
+  "meaning": "0.1% budget, seed 99, base + resolution: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_res_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 99, base + resolution: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_relay_tp_true": {
+  "value": 139,
+  "meaning": "0.1% budget, seed 99, base + relay: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_relay_tp_recorded": {
+  "value": 137,
+  "meaning": "0.1% budget, seed 99, base + relay: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_relay_recall_true": {
+  "value": 0.386111,
+  "meaning": "0.1% budget, seed 99, base + relay: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_relay_recall_recorded": {
+  "value": 0.336609,
+  "meaning": "0.1% budget, seed 99, base + relay: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_relay_test_fpr_recorded": {
+  "value": 0.00085,
+  "meaning": "0.1% budget, seed 99, base + relay: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_relay_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 99, base + relay: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_both_tp_true": {
+  "value": 127,
+  "meaning": "0.1% budget, seed 99, base + resolution + relay: TP vs true class (of 360)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_both_tp_recorded": {
+  "value": 125,
+  "meaning": "0.1% budget, seed 99, base + resolution + relay: TP vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_both_recall_true": {
+  "value": 0.352778,
+  "meaning": "0.1% budget, seed 99, base + resolution + relay: recall vs true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_both_recall_recorded": {
+  "value": 0.307125,
+  "meaning": "0.1% budget, seed 99, base + resolution + relay: recall vs recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_both_test_fpr_recorded": {
+  "value": 0.00085,
+  "meaning": "0.1% budget, seed 99, base + resolution + relay: realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_both_test_fpr_true": {
+  "value": 0.0,
+  "meaning": "0.1% budget, seed 99, base + resolution + relay: realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_delta_true_res": {
+  "value": [
+   0.311111,
+   0.236553,
+   0.387944
+  ],
+  "meaning": "0.1% budget, seed 99: recall difference base + resolution minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_delta_recorded_res": {
+  "value": [
+   0.272727,
+   0.202761,
+   0.339534
+  ],
+  "meaning": "0.1% budget, seed 99: recall difference base + resolution minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_delta_true_relay": {
+  "value": [
+   0.386111,
+   0.31025,
+   0.459
+  ],
+  "meaning": "0.1% budget, seed 99: recall difference base + relay minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_delta_recorded_relay": {
+  "value": [
+   0.336609,
+   0.263725,
+   0.403186
+  ],
+  "meaning": "0.1% budget, seed 99: recall difference base + relay minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_delta_true_both": {
+  "value": [
+   0.352778,
+   0.278107,
+   0.42416
+  ],
+  "meaning": "0.1% budget, seed 99: recall difference base + resolution + relay minus base vs true label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_s99_delta_recorded_both": {
+  "value": [
+   0.307125,
+   0.238213,
+   0.36831
+  ],
+  "meaning": "0.1% budget, seed 99: recall difference base + resolution + relay minus base vs recorded label [point, 95% CI low, high], paired device bootstrap B=1000",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_val_k": {
+  "value": 1,
+  "meaning": "0.1% budget: benign validation windows allowed above the threshold, k = floor(0.001 * n0), n0 = 1,562-1,581 per seed (computed with src.evaluate.splits in this session)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_base_true_recall_min": {
+  "value": 0.0,
+  "meaning": "0.1% budget: lowest base-set true-label recall across five seeds",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_base_true_recall_max": {
+  "value": 0.866667,
+  "meaning": "0.1% budget: highest base-set true-label recall across five seeds",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_delta_true_min": {
+  "value": -0.291667,
+  "meaning": "0.1% budget: lowest true-label recall difference over 15 set-seed pairs",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_delta_true_max": {
+  "value": 0.386111,
+  "meaning": "0.1% budget: highest true-label recall difference over 15 set-seed pairs",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_delta_recorded_min": {
+  "value": -0.250603,
+  "meaning": "0.1% budget: lowest recorded-label recall difference over 15 pairs",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_delta_recorded_max": {
+  "value": 0.336609,
+  "meaning": "0.1% budget: highest recorded-label recall difference over 15 pairs",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_ci_true_above_zero": {
+  "value": 7,
+  "meaning": "0.1% budget: true-label CIs entirely above zero (of 15)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_ci_true_below_zero": {
+  "value": 7,
+  "meaning": "0.1% budget: true-label CIs entirely below zero (of 15)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_ci_true_includes_zero": {
+  "value": 1,
+  "meaning": "0.1% budget: true-label CIs including zero (of 15)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_ci_recorded_above_zero": {
+  "value": 7,
+  "meaning": "0.1% budget: recorded-label CIs entirely above zero (of 15)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_ci_recorded_below_zero": {
+  "value": 7,
+  "meaning": "0.1% budget: recorded-label CIs entirely below zero (of 15)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_ci_recorded_includes_zero": {
+  "value": 1,
+  "meaning": "0.1% budget: recorded-label CIs including zero (of 15)",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_test_fpr_recorded_max": {
+  "value": 0.00297,
+  "meaning": "0.1% budget: highest realised test FPR, recorded label, over 20 set-seed points",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_test_fpr_recorded_min": {
+  "value": 0.0,
+  "meaning": "0.1% budget: lowest realised test FPR, recorded label",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_lb_test_fpr_true_max": {
+  "value": 0.000417,
+  "meaning": "0.1% budget: highest realised test FPR, true class",
+  "source": "results/reports/lower_budget_0p001_r2.json (scripts/revision_r2_analysis.py budget --fpr 0.001; EXPLORATORY, POST-HOC; experiment.run_incremental with evaluation.target_fpr = 0.001)"
+ },
+ "r2_tests_total": {
+  "value": 824,
+  "meaning": "automated tests after round 2 (12 new in tests/test_upload_device_unit.py)",
+  "source": "this session: python -m unittest discover -s tests -t . (Ran 824, OK, skipped=1); diagrams/ieee/verification/count_tests.py"
+ },
+ "r2_test_modules": {
+  "value": 35,
+  "meaning": "test modules after round 2",
+  "source": "this session: python -m unittest discover -s tests -t . (Ran 824, OK, skipped=1); diagrams/ieee/verification/count_tests.py"
+ },
+ "r2_tests_skipped": {
+  "value": 1,
+  "meaning": "skipped tests in the full run",
+  "source": "this session: python -m unittest discover -s tests -t . (Ran 824, OK, skipped=1); diagrams/ieee/verification/count_tests.py"
+ },
+ "r2_tests_upload_device_unit": {
+  "value": 12,
+  "meaning": "tests in tests/test_upload_device_unit.py",
+  "source": "this session: python -m unittest discover -s tests -t . (Ran 824, OK, skipped=1); diagrams/ieee/verification/count_tests.py"
+ },
+ "r2_tests_real_data_adapters_area": {
+  "value": 160,
+  "meaning": "Table VII real-data adapters area total (148 + 12)",
+  "source": "this session: python -m unittest discover -s tests -t . (Ran 824, OK, skipped=1); diagrams/ieee/verification/count_tests.py"
+ },
+ "r2_pages": {
+  "value": 17,
+  "meaning": "page count of the rebuilt COMPLETED docx (Word ComputeStatistics)",
+  "source": "scripts/ieee_review2_build/wordcheck.ps1 on 2026-11-19"
+ },
+ "r2_ref_fields": {
+  "value": 54,
+  "meaning": "REF fields in the rebuilt docx (BAD = 0, 26 distinct references)",
+  "source": "scripts/ieee_review2_build/wordcheck.ps1 on 2026-11-19"
+ },
+ "r2_abstract_words": {
+  "value": 249,
+  "meaning": "abstract word count after round 2",
+  "source": "whitespace split of the **Abstract** line"
+ },
+ "r3_rule_alerts_echo": {
+  "value": "36/61",
+  "meaning": "rule engine alerting windows, Echo",
+  "source": "results/reports/added_benign_rules_r3.json"
+ },
+ "r3_rule_alerts_hue": {
+  "value": "85/147",
+  "meaning": "rule engine alerting windows, Philips Hue",
+  "source": "results/reports/added_benign_rules_r3.json"
+ },
+ "r3_hue_bands": {
+  "value": {
+   "(0.7,1.0]": 53,
+   "(1.0,2.0]": 21,
+   "cap": 11
+  },
+  "meaning": "ratio bands of the 85 Hue relay hits",
+  "source": "zeek_bundle.ingest on Honeypot-4-1"
+ },
+ "r3_fpr_pooled": {
+  "value": {
+   "scored": 82,
+   "abstained": 126,
+   "total": 208,
+   "fp_range": [
+    0,
+    4
+   ],
+   "max_fpr": 0.04878
+  },
+  "meaning": "learned models on two real benign devices, 5 seeds, RF and XGB",
+  "source": "results/reports/real_benign_fpr_r3.json"
+ },
+ "r3_genseed": {
+  "value": {
+   "base_tp_true": [
+    359,
+    356,
+    359,
+    357,
+    360
+   ],
+   "headroom_max_windows": 4,
+   "delta_recorded_range": [
+    -0.002494,
+    0.002538
+   ]
+  },
+  "meaning": "generator seeds 42,7,123,2024,99 at split seed 42",
+  "source": "results/reports/generator_seeds_r3.json"
+ },
+ "r3_tests_total": {
+  "value": 825,
+  "meaning": "unit tests including the adapter regression test",
+  "source": "unittest"
+ },
+ "r4_host_value_windows": {
+  "value": {
+   "any_host_value": 127,
+   "host_name": 70,
+   "bare_ip_only": 57,
+   "echo": 61,
+   "capture_42_1": 9
+  },
+  "meaning": "documented-device windows by kind of logged TLS/HTTP host value",
+  "source": "recount of ssl.log/http.log, 2026-11-24"
+ },
+ "r4_http_windows_to_lan": {
+  "value": 0,
+  "meaning": "documented-device HTTP-request windows whose destination is RFC 1918",
+  "source": "recount of http.log, 2026-11-24"
+ },
+ "r4_verdict_by_class": {
+  "value": {
+   "benign_real": {
+    "alert": 712,
+    "benign": 54,
+    "insufficient": 101,
+    "all": 867
+   },
+   "traditional_botnet_activity": {
+    "alert": 2149,
+    "benign": 1,
+    "insufficient": 76,
+    "all": 2226
+   },
+   "traditional_c2": {
+    "alert": 364,
+    "benign": 368,
+    "insufficient": 3,
+    "all": 735
+   }
+  },
+  "meaning": "rule-engine verdicts by window label, documented devices",
+  "source": "results/reports/verdict_by_class_r3.json"
+ },
+ "r4_unrecognised_upload": {
+  "value": "197/246",
+  "meaning": "Honeypot-5-1 conn.log (Zeek 8) uploaded under an unrecognised name",
+  "source": "operational_zeek + DetectionEngine, 2026-11-24"
+ }
+}

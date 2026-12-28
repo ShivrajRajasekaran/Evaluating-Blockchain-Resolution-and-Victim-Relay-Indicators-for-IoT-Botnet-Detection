@@ -172,6 +172,18 @@ def _align(series: pd.Series, keys: pd.MultiIndex, fill: float) -> np.ndarray:
     return series.reindex(keys).fillna(fill).to_numpy(dtype="float64")
 
 
+def _n_keyed(series: pd.Series, keys: pd.MultiIndex) -> int:
+    """How many of the supplied window keys appear in a grouped result.
+
+    Used for the informative denominators in the diagnostics: a grouped series
+    holds one entry per (device, window) that had at least one record, and only
+    the windows the flow path produced count.
+    """
+    if series is None or len(series) == 0:
+        return 0
+    return int(series.reindex(keys).notna().sum())
+
+
 def _shannon(names: list[str]) -> float:
     """Character-level Shannon entropy of a window's queried names.
 
@@ -200,7 +212,11 @@ def derive_applayer(bundle: dict[str, pd.DataFrame], keys: pd.MultiIndex,
     the result lines up row-for-row with the eleven flow-derived features.
 
     Every feature is NaN where the log it needs is absent, and a real number
-    (including 0.0) where the log is present and simply shows nothing.
+    (including 0.0) where the log is present and simply shows nothing. The two
+    features that are undefined rather than zero in an empty window stay NaN
+    there even when the log exists: ``rpc_endpoint_ratio`` in a window with no
+    TLS/HTTP session (0/0), and ``resolution_entropy`` in a window with no DNS
+    query.
     """
     n = len(keys)
     nan = lambda: np.full(n, np.nan, dtype="float64")   # noqa: E731
@@ -261,17 +277,32 @@ def derive_applayer(bundle: dict[str, pd.DataFrame], keys: pd.MultiIndex,
         hits = grp["_gw"].sum()
         total = grp["_gw"].size()
 
-        # ssl.log or http.log was present, so a window with no gateway contact
-        # is a measured zero. Windows with no session at all in this capture stay
-        # NaN via fill_if below only when neither log existed.
+        # ens_query_rate is a RATE of gateway contacts per minute. When ssl.log
+        # or http.log exists for the capture, every TLS handshake and HTTP
+        # request the device originated in a window would have been logged, so
+        # a window with no gateway contact is a measured 0 contacts/min even if
+        # it carried no session at all. That 0 is only as informative as the
+        # window's session count, which is why the bundle report carries the
+        # per-window session denominators (diagnostics below) next to it.
+        # Windows stay NaN only when neither log existed for the capture.
         seen = fill_if(ssl is not None or http is not None)
         feats["ens_query_rate"] = _align(hits, keys, seen) / _WINDOW_MINUTES
+
+        # rpc_endpoint_ratio is a PROPORTION, hits / sessions. A window with no
+        # session has a 0/0 proportion, which is undefined, not zero: it stays
+        # NaN. (Before revision R1 this was filled with 0.0 whenever the capture
+        # had any ssl.log or http.log, so a session-less window was counted as a
+        # measured zero, contrary to MISSING IS NOT ZERO.)
         ratio = (hits / total).replace([np.inf, -np.inf], np.nan)
-        feats["rpc_endpoint_ratio"] = _align(ratio, keys, seen)
+        feats["rpc_endpoint_ratio"] = (ratio.reindex(keys)
+                                       .to_numpy(dtype="float64"))
 
         diag["session_rows"] = int(len(allsess))
         diag["gateway_matches"] = int(allsess["_gw"].sum())
         diag["distinct_hosts"] = int(allsess["_host"].nunique())
+        # Informative denominators, restricted to the supplied window keys.
+        diag["windows_with_session"] = _n_keyed(total, keys)
+        diag["windows_with_gateway_contact"] = _n_keyed(hits[hits > 0], keys)
 
         # -- serverlist_pull : an HTTP GET with a key-like parameter shortly
         #    after a gateway contact, in the same window.
@@ -299,9 +330,15 @@ def derive_applayer(bundle: dict[str, pd.DataFrame], keys: pd.MultiIndex,
                  .astype(float))
         feats["upnp_addportmapping"] = _align(flag, keys, fill_if(True))
         diag["upnp_soap_requests"] = int(marker.sum())
+        diag["windows_with_http_request"] = _n_keyed(flag, keys)
+        diag["windows_with_upnp_marker"] = _n_keyed(flag[flag > 0], keys)
 
     # SSDP discovery corroborates UPnP and is visible in the flow table, so it is
-    # read from there when available rather than requiring another log.
+    # read from there when available and COUNTED. It never changes the feature
+    # value: the mapping request itself can only be seen in http.log, so a
+    # window with SSDP but no http.log stays NaN ("could not be measured").
+    # (Before revision R1 such a window was turned from NaN into 0.0, contrary
+    # to MISSING IS NOT ZERO; the path did not fire on IoT-23 but was latent.)
     if windowed_flows is not None and not windowed_flows.empty:
         ssdp = windowed_flows[
             pd.to_numeric(windowed_flows[W.F_DST_PORT], errors="coerce")
@@ -309,12 +346,33 @@ def derive_applayer(bundle: dict[str, pd.DataFrame], keys: pd.MultiIndex,
         if not ssdp.empty:
             seen = (ssdp.groupby([W.F_DEVICE_ID, W.WINDOW_START]).size() > 0)
             extra = _align(seen.astype(float), keys, 0.0)  # flow table present
-            base = feats["upnp_addportmapping"]
-            # A window with SSDP but no SOAP is discovery without a mapping
-            # request; recorded as 0.0 rather than promoted, and counted here.
-            feats["upnp_addportmapping"] = np.where(
-                np.isnan(base), np.where(extra > 0, 0.0, np.nan), base)
             diag["ssdp_windows"] = int((extra > 0).sum())
+        else:
+            diag["ssdp_windows"] = 0
+
+    # Per-log record counts and the per-window denominators for each log, so a
+    # zero can be read against how many windows could have shown a non-zero.
+    tls_or_http = np.zeros(n, dtype=bool)
+    for name, frame, ts_col, orig_col in (
+            ("dns.log", dns, DNS_TS, DNS_ORIG),
+            ("http.log", http, HTTP_TS, HTTP_ORIG),
+            ("ssl.log", ssl, SSL_TS, SSL_ORIG)):
+        stem = name.split(".")[0]
+        if frame is None or ts_col not in frame.columns \
+                or orig_col not in frame.columns:
+            diag[f"{stem}_records"] = None if frame is None else int(len(frame))
+            diag[f"windows_with_{stem}_record"] = None if frame is None else 0
+            continue
+        fw = _windowed(frame, ts_col, orig_col)
+        diag[f"{stem}_records"] = int(len(frame))
+        per = fw.groupby([W.F_DEVICE_ID, W.WINDOW_START]).size()
+        diag[f"{stem}_records_in_device_windows"] = (
+            int(per.reindex(keys).fillna(0).sum()) if len(per) else 0)
+        diag[f"windows_with_{stem}_record"] = _n_keyed(per, keys)
+        if stem in ("http", "ssl") and len(per):
+            tls_or_http |= per.reindex(keys).notna().to_numpy()
+    if http is not None or ssl is not None:
+        diag["windows_with_tls_or_http_record"] = int(tls_or_http.sum())
 
     available = tuple(k for k in BUNDLE_LOGS if k in bundle)
     frame = pd.DataFrame(feats, index=keys)

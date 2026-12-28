@@ -1,0 +1,12 @@
+data/processed/CTU-Honeypot-Capture-5-1.observations.csv zeek_bundle windows 246 devices 24 alerting 197
+   {'BENIGN_OR_NO_ALERT': 25, 'SUSPICIOUS_RELAY_PATTERN': 196, 'SUSPICIOUS_CONVENTIONAL_BOTNET_PATTERN': 1, 'INSUFFICIENT_TELEMETRY': 24}
+   hits {'beacon_interval': 110, 'updownlink_ratio': 196}
+   at-cap relay hits 160
+data/processed/bundles/CTU-Honeypot-Capture-5-1.observations.csv zeek_bundle windows 246 devices 24 alerting 197
+   {'BENIGN_OR_NO_ALERT': 25, 'SUSPICIOUS_RELAY_PATTERN': 196, 'SUSPICIOUS_CONVENTIONAL_BOTNET_PATTERN': 1, 'INSUFFICIENT_TELEMETRY': 24}
+   hits {'beacon_interval': 110, 'updownlink_ratio': 196}
+   at-cap relay hits 160
+data/processed/bundles/CTU-IoT-Malware-Capture-34-1.observations.csv zeek_bundle windows 289 devices 2 alerting 133
+   {'BENIGN_OR_NO_ALERT': 147, 'SUSPICIOUS_RELAY_PATTERN': 124, 'SUSPICIOUS_CONVENTIONAL_BOTNET_PATTERN': 9, 'INSUFFICIENT_TELEMETRY': 9}
+   hits {'updownlink_ratio': 124, 'beacon_interval': 119}
+   at-cap relay hits 3

@@ -110,7 +110,12 @@ def main(argv=None) -> int:
                         "one permitted cross-track FPR check")
     p.add_argument("--out-dir", default=str(C.RESULTS_DIR),
                    help="results directory (default: results/)")
+    p.add_argument("--suffix", default="",
+                   help="appended to every output file stem, e.g. _r1, so a "
+                        "re-run writes NEW files next to the existing ones "
+                        "instead of overwriting them")
     args = p.parse_args(argv)
+    sfx = args.suffix
 
     # Windows terminals default to cp1252; a provenance banner or verdict string
     # carrying a non-ASCII character would otherwise raise UnicodeEncodeError and
@@ -142,40 +147,40 @@ def main(argv=None) -> int:
     # -- 1. headline: incremental value of the novel groups -----------------
     _log(f"[1/6] incremental build-up (model={args.model}, seed={args.seed}) ...")
     inc = E.run_incremental(df, cfg=cfg, seed=args.seed, model_name=args.model)
-    TB.write_incremental_table(inc, path=tables / "incremental_value.csv")
-    FG.fig_incremental(inc, path=figures / "incremental_value.png")
-    _write_json(inc, reports / "incremental_value.json")
+    TB.write_incremental_table(inc, path=tables / f"incremental_value{sfx}.csv")
+    FG.fig_incremental(inc, path=figures / f"incremental_value{sfx}.png")
+    _write_json(inc, reports / f"incremental_value{sfx}.json")
 
     # -- 2. multi-seed robustness of the headline ---------------------------
     _log("[2/6] multi-seed robustness ...")
     ms = E.run_incremental_multiseed(df, cfg=cfg, model_name=args.model)
-    TB.write_multiseed_table(ms, path=tables / "multiseed_incremental.csv")
-    _write_json(ms, reports / "multiseed_incremental.json")
+    TB.write_multiseed_table(ms, path=tables / f"multiseed_incremental{sfx}.csv")
+    _write_json(ms, reports / f"multiseed_incremental{sfx}.json")
 
     # -- 3. threshold-matched model comparison ------------------------------
     _log("[3/6] model comparison at the FPR budget ...")
     mc = E.run_model_comparison(df, cfg=cfg, seed=args.seed)
-    TB.write_model_comparison_table(mc, path=tables / "model_comparison.csv")
-    _write_json(mc, reports / "model_comparison.json")
+    TB.write_model_comparison_table(mc, path=tables / f"model_comparison{sfx}.csv")
+    _write_json(mc, reports / f"model_comparison{sfx}.json")
 
     # -- 4. permutation importance ------------------------------------------
     _log("[4/6] permutation importance ...")
     perm = X.permutation_importance(df, cfg=cfg, seed=args.seed,
                                     model_name=args.model)
-    TB.write_permutation_table(perm, path=tables / "permutation_importance.csv")
-    FG.fig_permutation(perm, path=figures / "permutation_importance.png")
-    _write_json(perm, reports / "permutation_importance.json")
+    TB.write_permutation_table(perm, path=tables / f"permutation_importance{sfx}.csv")
+    FG.fig_permutation(perm, path=figures / f"permutation_importance{sfx}.png")
+    _write_json(perm, reports / f"permutation_importance{sfx}.json")
 
     # -- 5. lab-only sensitivity --------------------------------------------
     _log("[5/6] lab-only sensitivity ...")
     lab = E.run_lab_only_sensitivity(df, cfg=cfg, seed=args.seed,
                                      model_name=args.model)
-    _write_json(lab, reports / "lab_only_sensitivity.json")
+    _write_json(lab, reports / f"lab_only_sensitivity{sfx}.json")
 
     # -- 6. drop-one diagnostic ---------------------------------------------
     _log("[6/6] drop-one diagnostic ...")
     drop = E.run_drop_one(df, cfg=cfg, seed=args.seed, model_name=args.model)
-    _write_json(drop, reports / "drop_one.json")
+    _write_json(drop, reports / f"drop_one{sfx}.json")
 
     # -- optional: the one permitted crossing -------------------------------
     if args.iot23_benign:
@@ -187,9 +192,9 @@ def main(argv=None) -> int:
             iot = read_observations(str(ct_path))
             ct = CT.cross_track_fpr(df, iot, cfg=cfg, seed=args.seed,
                                     model_name=args.model)
-            TB.write_cross_track_table(ct, path=tables / "cross_track_fpr.csv")
-            FG.fig_cross_track(ct, path=figures / "cross_track_fpr.png")
-            _write_json(ct, reports / "cross_track_fpr.json")
+            TB.write_cross_track_table(ct, path=tables / f"cross_track_fpr{sfx}.csv")
+            FG.fig_cross_track(ct, path=figures / f"cross_track_fpr{sfx}.png")
+            _write_json(ct, reports / f"cross_track_fpr{sfx}.json")
     else:
         _log("[cross-track] SKIPPED: no --iot23-benign given (none ships with "
              "the repo). See docs/iot23-integration-plan.md.")
@@ -199,6 +204,16 @@ def main(argv=None) -> int:
     _log("HEADLINE (Track B, SYNTHETIC -- not a real-world detection result):")
     _log("  single-seed: " + inc["verdict"]["reading"])
     _log("  multi-seed : " + ms["verdict"]["reading"])
+    if "verdict_true_label" in inc:
+        ln = inc["label_noise"]
+        _log("  TRUE-LABEL : " + inc["verdict_true_label"]["reading"])
+        _log(f"  label-noise ceiling (seed {args.seed}): recall "
+             f"{ln['ceiling_recall']} = {ln['ceiling_tp_windows']}/"
+             f"{ln['n_labelled_positive']} labelled positives; base TP "
+             f"{ln['base_tp_noisy_label']} (noisy) / {ln['base_tp_true_label']} "
+             f"of {ln['n_true_positive_class']} (true); headroom "
+             f"{ln['headroom_windows_noisy_label']} window(s) on the recorded "
+             f"label, {ln['headroom_windows_true_label']} on the true label")
     _log("=" * 70)
     _log(f"tables  -> {tables}")
     _log(f"figures -> {figures}")

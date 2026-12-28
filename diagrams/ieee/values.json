@@ -1,0 +1,208 @@
+{
+  "_meta": {
+    "prepared_by": "Agent 1",
+    "date": "2026-11-18",
+    "rule": "Every number the paper may use. value = exact value from source; display = suggested rounding for the paper. source = file + key or line. 'verification/' paths are under diagrams/ieee/verification/ (scripts re-run on 2026-11-18, outputs saved alongside).",
+    "synthetic_label": "Every Track B value must be labelled synthetic in the paper."
+  },
+
+  "design": {
+    "window_seconds": {"value": 300, "meaning": "observation window length (s), epoch-aligned grid", "source": "src/schema/columns.py:63 WINDOW_SECONDS_VALUE; src/features/windowing.py:19-25"},
+    "n_features": {"value": 16, "meaning": "features per device-window", "source": "src/schema/columns.py:307-334 FEATURE_GROUPS/FEATURE_COLS"},
+    "n_feature_groups": {"value": 4, "meaning": "resolution, relay, infection, payload (4 features each)", "source": "src/schema/columns.py:307-332"},
+    "n_rules": {"value": 7, "meaning": "rules in the transparent baseline / product engine", "source": "src/models/heuristic.py:38-46 _RULES"},
+    "rules_evaluable_connlog": {"value": 3, "meaning": "rules whose feature is not unavailable on a conn.log-only source (beacon_interval, updownlink_ratio, login_burst_count[proxy])", "source": "src/schema/columns.py:443-466 + heuristic.py:38-46; stated in src/detection/severity.py:16-19"},
+    "rules_evaluable_zeek_bundle": {"value": 6, "meaning": "rules evaluable on the Zeek bundle (all but rc4_string_score)", "source": "src/schema/columns.py:509-530"},
+    "connlog_unavailable": {"value": 5, "meaning": "features unavailable on conn.log only (gateway contact rate, resolved-name entropy, infrastructure retrieval, UPnP mapping, string-content score)", "source": "src/schema/columns.py:445-466 SOURCE_IOT23; K.unavailable_features('iot23')"},
+    "connlog_proxy": {"value": 2, "meaning": "proxy features on conn.log only (gateway session proportion, login-burst count)", "source": "src/schema/columns.py:448,457"},
+    "bundle_unavailable": {"value": 1, "meaning": "unavailable on Zeek bundle (string-content score)", "source": "src/schema/columns.py:528"},
+    "bundle_proxy": {"value": 1, "meaning": "proxy on Zeek bundle (login-burst count)", "source": "src/schema/columns.py:521"},
+    "netflow_unavailable_proxy": {"value": [5, 5], "meaning": "op_netflow: unavailable / proxy", "source": "src/schema/columns.py:479-481; fig-avail footer"},
+    "firewall_unavailable_proxy": {"value": [5, 6], "meaning": "op_firewall: unavailable / proxy", "source": "src/schema/columns.py:484-486; fig-avail footer"},
+    "updownlink_ratio_cap": {"value": 5.0, "meaning": "schema maximum of the uplink-to-downlink ratio (censoring cap)", "source": "src/schema/columns.py:362"},
+    "login_ports": {"value": [22, 23, 2323, 5555], "meaning": "ports counted by the login-burst proxy (NOTE: Corrected paper lists only 22, 23, 2323)", "source": "configs/default.yaml:140"},
+    "rpc_proxy_ports_connlog": {"value": [8545, 8546], "meaning": "Ethereum JSON-RPC ports used by the conn.log proxy of gateway session proportion (443/8443 deliberately excluded)", "source": "configs/default.yaml:147-160"},
+    "resolver_ports": {"value": [53, 5353], "meaning": "standard resolution ports in the proxy denominator", "source": "configs/default.yaml:147"},
+    "n_rpc_gateways_listed": {"value": 10, "meaning": "gateway hostnames matched by TLS SNI / HTTP host (8 Ethereum, 2 Solana), from NICT Table 1", "source": "configs/default.yaml:201-213"},
+    "serverlist_window_seconds": {"value": 120, "meaning": "max delay from gateway contact to key-bearing GET", "source": "configs/default.yaml:224"}
+  },
+
+  "rules": {
+    "serverlist_pull": {"value": ">= 1", "meaning": "infrastructure retrieval rule (resolution)", "source": "src/models/heuristic.py:39"},
+    "upnp_addportmapping": {"value": ">= 1", "meaning": "UPnP port mapping rule (relay)", "source": "src/models/heuristic.py:40"},
+    "beacon_interval": {"value": "> 20 (s)", "meaning": "beacon rule (payload)", "source": "src/models/heuristic.py:41"},
+    "updownlink_ratio": {"value": "> 0.7", "meaning": "relay symmetry rule (relay)", "source": "src/models/heuristic.py:42"},
+    "login_burst_count": {"value": ">= 3", "meaning": "login burst rule (infection)", "source": "src/models/heuristic.py:43"},
+    "rc4_string_score": {"value": "> 0.5", "meaning": "string-content rule (payload, lab-only)", "source": "src/models/heuristic.py:44"},
+    "ens_query_rate": {"value": "> 3.0 (per min)", "meaning": "gateway contact rate rule (resolution)", "source": "src/models/heuristic.py:45"}
+  },
+
+  "config": {
+    "target_fpr": {"value": 0.01, "meaning": "FPR budget beta, calibrated on validation", "source": "configs/default.yaml:41"},
+    "test_size": {"value": 0.30, "meaning": "test share of the whole set (devices)", "source": "configs/default.yaml:39"},
+    "val_size": {"value": 0.20, "meaning": "validation share of the WHOLE set (code converts to remainder share); yaml comment saying 'of the remaining' is wrong", "source": "configs/default.yaml:40; src/evaluate/splits.py:169-174"},
+    "n_bootstrap": {"value": 1000, "meaning": "bootstrap resamples", "source": "configs/default.yaml:42"},
+    "bootstrap_unit": {"value": "group (device)", "meaning": "resampling unit", "source": "configs/default.yaml:53; src/evaluate/bootstrap.py:65-70"},
+    "ci_level": {"value": 0.95, "meaning": "percentile interval level", "source": "src/evaluate/bootstrap.py:149-152; results/reports/incremental_value.json comparisons.*.delta.recall.ci_level"},
+    "split_strategy": {"value": "group", "meaning": "device-grouped split, stratified by device majority class", "source": "configs/default.yaml:48; src/evaluate/splits.py:148-215"},
+    "split_seeds": {"value": [42, 7, 123, 2024, 99], "meaning": "split (and model random_state, and bootstrap) seeds on one generated dataset", "source": "configs/default.yaml:32; src/models/trees.py:146,178; src/evaluate/experiment.py:144"},
+    "primary_seed": {"value": 42, "meaning": "primary seed (generator and split)", "source": "configs/default.yaml:28"},
+    "generator_seed_used": {"value": 42, "meaning": "seed of the analysed synthetic dataset; generator-seed robustness NOT run", "source": "configs/default.yaml:28,33; brief"},
+    "rf_n_estimators": {"value": 300, "meaning": "random forest trees", "source": "configs/default.yaml:240"},
+    "rf_max_depth": {"value": null, "meaning": "unrestricted depth", "source": "configs/default.yaml:241"},
+    "rf_class_weight": {"value": "balanced", "meaning": "random forest class weights", "source": "configs/default.yaml:242"},
+    "xgb_n_estimators": {"value": 400, "meaning": "XGBoost trees", "source": "configs/default.yaml:244"},
+    "xgb_max_depth": {"value": 5, "meaning": "XGBoost depth", "source": "configs/default.yaml:245"},
+    "xgb_learning_rate": {"value": 0.08, "meaning": "XGBoost learning rate", "source": "configs/default.yaml:246"},
+    "xgb_subsample": {"value": 0.9, "meaning": "row subsample", "source": "configs/default.yaml:247"},
+    "xgb_colsample_bytree": {"value": 0.9, "meaning": "column subsample", "source": "configs/default.yaml:248"},
+    "xgb_tree_method": {"value": "hist", "meaning": "XGBoost tree method (code constant)", "source": "src/models/trees.py:176"},
+    "heuristic_vote_threshold": {"value": 3, "meaning": "research default vote threshold (not used by the product engine, not used in matched-FPR comparison)", "source": "configs/default.yaml:238; src/detection/engine.py:276-283"},
+    "min_group_coverage": {"value": 0.0, "meaning": "coverage floor mu", "source": "configs/default.yaml:379"},
+    "confidence_medium_at": {"value": 0.34, "meaning": "confidence band lower edge for medium", "source": "configs/default.yaml:358"},
+    "confidence_high_at": {"value": 0.67, "meaning": "confidence band lower edge for high", "source": "configs/default.yaml:359"},
+    "severity_rows": {"value": [[1, 1, "LOW"], [2, 1, "MEDIUM"], [3, 2, "HIGH"]], "meaning": "(min_votes, min_groups, severity); default INFO", "source": "configs/default.yaml:364-369"},
+    "combined_floor": {"value": "MEDIUM", "meaning": "severity floor for COMBINED pattern", "source": "configs/default.yaml:372"},
+    "dedup_window_hours": {"value": 24, "meaning": "alert dedup time bucket", "source": "configs/default.yaml:404"},
+    "max_alerts_per_run": {"value": 5000, "meaning": "alert cap per detection run", "source": "configs/default.yaml:415"},
+    "max_upload_bytes": {"value": 26214400, "display": "25 MiB", "meaning": "upload cap per file", "source": "configs/default.yaml:333"},
+    "allowed_extensions": {"value": [".log", ".labeled", ".csv", ".tsv", ".txt"], "meaning": "upload extension allow-list", "source": "configs/default.yaml:334"},
+    "rate_limit_capacity": {"value": 60, "meaning": "token-bucket burst", "source": "configs/default.yaml:337"},
+    "rate_limit_refill_per_s": {"value": 1.0, "meaning": "token refill per second", "source": "configs/default.yaml:338"},
+    "pbkdf2_iterations": {"value": 600000, "display": "600,000", "meaning": "PBKDF2-HMAC-SHA256 iterations", "source": "configs/default.yaml:316; src/auth/passwords.py:42-51"},
+    "salt_bytes": {"value": 16, "meaning": "password salt length", "source": "configs/default.yaml:317"},
+    "session_max_age_seconds": {"value": 28800, "display": "8 h", "meaning": "signed session lifetime", "source": "configs/default.yaml:321"},
+    "api_host_port": {"value": "127.0.0.1:8000", "meaning": "default local bind, plain HTTP (cookie_secure false)", "source": "configs/default.yaml:323,329-330"},
+    "retention_days": {"value": 90, "meaning": "audited purge retention", "source": "configs/default.yaml:304"},
+    "roles": {"value": ["Admin", "Analyst", "Viewer"], "meaning": "RBAC roles", "source": "configs/default.yaml:326; src/auth/rbac.py:18-39"}
+  },
+
+  "real_track": {
+    "n_captures": {"value": 12, "meaning": "IoT-23 captures reprocessed as Zeek bundles", "source": "data/processed/bundles/*.observations.csv (12 files); verification/real_measure.out.txt"},
+    "n_windows": {"value": 9959, "display": "9,959", "meaning": "device windows", "source": "verification/real_measure.out.txt"},
+    "n_devices": {"value": 4854, "display": "4,854", "meaning": "distinct device_id values across captures (4,865 distinct (capture, device) pairs)", "source": "verification/real_measure.out.txt"},
+    "n_benign_windows": {"value": 6996, "meaning": "benign_real windows (70.2%)", "source": "verification/real_measure.out.txt"},
+    "n_botnet_activity_windows": {"value": 2228, "meaning": "traditional_botnet_activity windows (22.4%)", "source": "verification/real_measure.out.txt"},
+    "n_c2_windows": {"value": 735, "meaning": "traditional_c2 windows (7.4%)", "source": "verification/real_measure.out.txt"},
+    "share_benign": {"value": 0.7025, "display": "70.2%", "meaning": "class share", "source": "verification/real_measure.out.txt"},
+    "share_botnet_activity": {"value": 0.2237, "display": "22.4%", "meaning": "class share", "source": "verification/real_measure.out.txt"},
+    "share_c2": {"value": 0.0738, "display": "7.4%", "meaning": "class share", "source": "verification/real_measure.out.txt"},
+    "captures_excluded": {"value": 4, "meaning": "2 lacked regenerated name-resolution logs, 2 organised per device", "source": "Corrected paper Section IV-A (not re-verified by Agent 1)"},
+    "measured_gateway_contact_rate": {"value": [8960, 0], "meaning": "[windows measured, non-zero]", "source": "verification/real_measure.out.txt"},
+    "measured_gateway_session_proportion": {"value": [8960, 0], "meaning": "[measured, non-zero]", "source": "verification/real_measure.out.txt"},
+    "measured_infrastructure_retrieval": {"value": [8960, 0], "meaning": "[measured, non-zero]", "source": "verification/real_measure.out.txt"},
+    "measured_upnp_mapping": {"value": [8960, 0], "meaning": "[measured, non-zero]", "source": "verification/real_measure.out.txt"},
+    "measured_resolved_name_entropy": {"value": [564, 561], "meaning": "[measured, non-zero]", "source": "verification/real_measure.out.txt"},
+    "measured_updownlink_ratio": {"value": [3928, 3912], "meaning": "[measured, non-zero]", "source": "verification/real_measure.out.txt"},
+    "updownlink_at_cap": {"value": 1117, "meaning": "windows whose uplink-to-downlink ratio sits at the 5.0 cap (of 3,928 measured, 28.4%)", "source": "verification/real_measure.out.txt"},
+    "measured_bidir_duration_and_fanout": {"value": [9959, 2952], "meaning": "[measured, non-zero] for each of bidirectional flow duration and peer fan-out", "source": "verification/real_measure.out.txt"},
+    "measured_string_content": {"value": 0, "meaning": "windows with a string-content value (always NaN on real data)", "source": "verification/real_measure.out.txt"}
+  },
+
+  "synthetic_track": {
+    "n_windows": {"value": 9200, "display": "9,200", "meaning": "Track B windows", "source": "results/reports/incremental_value.json split.n_rows; verification/single_auc.out.txt"},
+    "n_devices": {"value": 920, "meaning": "800 benign + 120 malicious", "source": "configs/default.yaml:82-83"},
+    "n_devices_benign": {"value": 800, "meaning": "benign devices", "source": "configs/default.yaml:82"},
+    "n_devices_malicious": {"value": 120, "meaning": "malicious devices", "source": "configs/default.yaml:83"},
+    "windows_per_device": {"value": 10, "meaning": "windows per device, one per hour, 12 staggered phases", "source": "configs/default.yaml:84,118-119"},
+    "class_mix": {"value": {"resolution_only": 0.30, "relay_only": 0.30, "both": 0.40}, "meaning": "malicious scenario mix (deterministic counts: 36/36/48 devices)", "source": "configs/default.yaml:105-108; src/ingest/mock_generator.py:244-266"},
+    "label_noise": {"value": 0.02, "meaning": "share of labels flipped", "source": "configs/default.yaml:86"},
+    "malicious_share": {"value": 0.1454, "display": "14.5%", "meaning": "share of windows labelled malicious after noise (1,338 of 9,200)", "source": "verification/single_auc.out.txt (0.14543)"},
+    "chatty_fraction": {"value": 0.35, "meaning": "benign chatty devices", "source": "configs/default.yaml:123"},
+    "heartbeat_fraction": {"value": 0.45, "meaning": "benign heartbeat devices", "source": "configs/default.yaml:124"},
+    "expression_strength_priors": {"value": {"resolution": "Beta(1.6,1.8)", "relay": "Beta(1.6,1.8)", "infection": "Beta(1.4,2.0)", "payload": "Beta(1.8,1.6)"}, "meaning": "per-device latent strengths", "source": "src/ingest/mock_generator.py:285-288"},
+    "split_devices": {"value": [460, 184, 276], "meaning": "train / val / test devices (seed 42)", "source": "results/reports/incremental_value.json split.groups_*"},
+    "split_windows": {"value": [4600, 1840, 2760], "meaning": "train / val / test windows", "source": "results/reports/incremental_value.json split.n_*"},
+    "group_overlap": {"value": 0, "meaning": "devices in more than one partition", "source": "results/reports/incremental_value.json split.group_overlap_count"},
+    "test_malicious_windows": {"value": 403, "meaning": "malicious windows in test", "source": "incremental_value.json operating_points.*.test.n_positive"},
+    "test_benign_windows": {"value": 2357, "meaning": "benign windows in test", "source": "incremental_value.json operating_points.*.test.n_negative"},
+    "val_benign_windows": {"value": 1565, "meaning": "benign validation windows (k = floor(0.01*1565) = 15)", "source": "incremental_value.json split.class_balance.val.classes.benign_mock; verification/heur_thr.out.txt"}
+  },
+
+  "incremental_seed42_rf": {
+    "_source": "results/reports/incremental_value.json (model RandomForest, seed 42, synthetic)",
+    "recall_base": {"value": 0.875931, "display": "0.876", "meaning": "base recall at 1% FPR (353/403)", "source": "operating_points['base (infection+payload)'].test.recall"},
+    "recall_base_resolution": {"value": 0.878412, "display": "0.878", "meaning": "354/403", "source": "operating_points['base + resolution'].test.recall"},
+    "recall_base_relay": {"value": 0.878412, "display": "0.878", "meaning": "354/403", "source": "operating_points['base + relay'].test.recall"},
+    "recall_base_both": {"value": 0.878412, "display": "0.878", "meaning": "354/403", "source": "operating_points['base + resolution + relay'].test.recall"},
+    "delta_recall_point": {"value": 0.002481, "display": "+0.002", "meaning": "identical for all three sets = 1 window of 403", "source": "comparisons.*.delta.recall.point"},
+    "delta_recall_ci": {"value": [0.0, 0.007876], "display": "[0.000, 0.008]", "meaning": "95% paired device bootstrap, includes zero (all three sets)", "source": "comparisons.*.delta.recall.ci_low/ci_high"},
+    "bootstrap_n_effective": {"value": 1000, "meaning": "no degenerate resamples", "source": "comparisons.*.delta.recall.n_effective"},
+    "bootstrap_n_groups": {"value": 276, "meaning": "test devices resampled", "source": "comparisons.*.delta.recall.n_groups"},
+    "thresholds": {"value": {"base": 0.29, "base+resolution": 0.253333, "base+relay": 0.273333, "base+both": 0.243333}, "meaning": "validation-calibrated thresholds", "source": "operating_points.*.threshold"},
+    "test_fpr": {"value": {"base": 0.008061, "base+resolution": 0.010182, "base+relay": 0.011455, "base+both": 0.01188}, "meaning": "test FPR at the calibrated thresholds (FP 19/24/27/28 of 2357)", "source": "operating_points.*.test.fpr"},
+    "precision": {"value": {"base": 0.948925, "base+resolution": 0.936508, "base+relay": 0.929134, "base+both": 0.926702}, "meaning": "test precision", "source": "operating_points.*.test.precision"},
+    "f1": {"value": {"base": 0.910968, "base+resolution": 0.90653, "base+relay": 0.903061, "base+both": 0.901911}, "meaning": "test F1", "source": "operating_points.*.test.f1"},
+    "roc_auc": {"value": {"base": 0.931629, "base+resolution": 0.93187, "base+relay": 0.937613, "base+both": 0.924954}, "meaning": "test ROC-AUC", "source": "operating_points.*.test.roc_auc"},
+    "delta_precision": {"value": {"base+resolution": [-0.012417, -0.030643, 0.002325], "base+relay": [-0.019791, -0.039433, -0.005426], "base+both": [-0.022223, -0.047126, 0.0]}, "meaning": "[point, ci_low, ci_high]; relay loss excludes zero", "source": "comparisons.*.delta.precision"},
+    "delta_f1": {"value": {"base+resolution": [-0.004438, -0.013458, 0.002953], "base+relay": [-0.007907, -0.017373, -0.000677], "base+both": [-0.009057, -0.020912, 0.001305]}, "meaning": "[point, ci_low, ci_high]; relay loss excludes zero", "source": "comparisons.*.delta.f1"},
+    "verdict": {"value": "no distinguishable improvement", "meaning": "any_distinguishable_improvement = false", "source": "verdict"}
+  },
+
+  "multiseed_rf": {
+    "_source": "results/reports/multiseed_incremental.json (5 split seeds, one generated dataset, synthetic)",
+    "seeds_distinguishable": {"value": 0, "meaning": "seeds with a distinguishable gain, for every set", "source": "per_set.*.seeds_distinguishable"},
+    "mean_delta_resolution": {"value": 0.000456, "meaning": "mean delta recall", "source": "per_set['base + resolution'].mean_delta"},
+    "mean_delta_relay": {"value": -1.8e-05, "meaning": "mean delta recall", "source": "per_set['base + relay'].mean_delta"},
+    "mean_delta_both": {"value": 0.000992, "meaning": "mean delta recall (all three within +/-0.001)", "source": "per_set['base + resolution + relay'].mean_delta"},
+    "delta_points_resolution": {"value": [0.002481, -0.007595, 0.002525, 0.00241, 0.002457], "meaning": "seeds 42, 7, 123, 2024, 99", "source": "per_set['base + resolution'].delta_points"},
+    "delta_points_relay": {"value": [0.002481, 0.0, -0.002526, 0.00241, -0.002457], "meaning": "seeds 42, 7, 123, 2024, 99", "source": "per_set['base + relay'].delta_points"},
+    "delta_points_both": {"value": [0.002481, 0.0, 0.002525, 0.00241, -0.002457], "meaning": "seeds 42, 7, 123, 2024, 99", "source": "per_set['base + resolution + relay'].delta_points"},
+    "base_recall_by_seed": {"value": {"42": 0.875931, "7": 0.898734, "123": 0.896465, "2024": 0.860241, "99": 0.874693}, "meaning": "base recall per seed (range 0.860 to 0.899)", "source": "recall_by_seed.*['base (infection+payload)']"},
+    "robust_null": {"value": true, "meaning": "no set improves in any seed", "source": "verdict.robust_null"}
+  },
+
+  "detectors_seed42": {
+    "_source": "results/reports/model_comparison.json (16 features, seed 42, synthetic)",
+    "rule_voting": {"value": {"recall": 0.290323, "precision": 0.966942, "f1": 0.446565, "test_fpr": 0.001697, "roc_auc": 0.884571, "val_fpr": 0.001917, "threshold": 0.5714285714285715, "tp": 117, "fp": 4}, "display": "R 0.290, P 0.967, FPR 0.17%, AUC 0.885, val FPR 0.19%", "meaning": "threshold = nextafter(4/7): flags windows with >= 5 of 7 rules (NOT 4 of 7)", "source": "detectors.Heuristic; verification/heur_thr.out.txt"},
+    "random_forest": {"value": {"recall": 0.878412, "precision": 0.926702, "f1": 0.901911, "test_fpr": 0.01188, "roc_auc": 0.924954, "val_fpr": 0.009585, "threshold": 0.243333}, "display": "0.878 / 0.927 / 1.19% / 0.925", "meaning": "random forest", "source": "detectors.RandomForest"},
+    "xgboost": {"value": {"recall": 0.873449, "precision": 0.911917, "f1": 0.892269, "test_fpr": 0.014425, "roc_auc": 0.936644, "val_fpr": 0.009585, "threshold": 0.075688}, "display": "0.873 / 0.912 / 1.44% / 0.937", "meaning": "XGBoost (exceeds 1% budget on test)", "source": "detectors.XGBoost"},
+    "rule_voting_benign_val_votes": {"value": {"0": 528, "1": 635, "2": 296, "3": 90, "4": 13, "5": 3}, "meaning": "benign validation windows by vote count (>=4 votes: 16 > k=15)", "source": "verification/heur_thr.out.txt"},
+    "rule_voting_score_levels": {"value": 8, "meaning": "distinct values of v/7", "source": "src/models/heuristic.py:110-124"}
+  },
+
+  "lab_only": {
+    "recall_with": {"value": 0.878412, "display": "0.878", "meaning": "RF all 16 features", "source": "results/reports/lab_only_sensitivity.json with_lab_only.recall"},
+    "recall_without": {"value": 0.861042, "display": "0.861", "meaning": "RF without string-content score (deployable estimate)", "source": "lab_only_sensitivity.json deployable_only.recall"},
+    "recall_delta": {"value": 0.01737, "meaning": "with minus without", "source": "lab_only_sensitivity.json recall_delta_lab_minus_deployable"},
+    "fpr_without": {"value": 0.010182, "meaning": "test FPR without lab-only feature", "source": "lab_only_sensitivity.json deployable_only.fpr"}
+  },
+
+  "separability_and_importance": {
+    "best_conventional_single_auc": {"value": 0.935, "meaning": "string-content score (lab-only!) single-feature AUC, whole seed-42 dataset, direction-free max(AUC, 1-AUC)", "source": "verification/single_auc.out.txt (recomputed; previously only in docs/mentor-defense-guide.md:124)"},
+    "best_network_observable_conventional_single_auc": {"value": 0.914, "meaning": "beacon jitter", "source": "verification/single_auc.out.txt"},
+    "best_novel_single_auc": {"value": 0.741, "meaning": "bidirectional flow duration", "source": "verification/single_auc.out.txt"},
+    "single_auc_all": {"value": {"rc4_string_score": 0.935, "beacon_jitter": 0.914, "failed_conn_ratio": 0.888, "login_burst_count": 0.883, "scan_rate": 0.881, "distinct_dst_ports": 0.797, "bidir_flow_duration": 0.741, "rpc_endpoint_ratio": 0.737, "ens_query_rate": 0.720, "flow_fanout": 0.710, "resolution_entropy": 0.694, "updownlink_ratio": 0.686, "mean_pkt_size": 0.658, "serverlist_pull": 0.629, "upnp_addportmapping": 0.559, "beacon_interval": 0.543}, "meaning": "per-feature AUC (synthetic)", "source": "verification/single_auc.out.txt"},
+    "perm_importance_top6_conventional": {"value": {"rc4_string_score": 0.196524, "beacon_jitter": 0.056856, "login_burst_count": 0.036625, "scan_rate": 0.017, "failed_conn_ratio": 0.009808, "distinct_dst_ports": 0.003659}, "meaning": "permutation importance (F1 drop, 10 repeats, test)", "source": "results/reports/permutation_importance.json per_feature"},
+    "perm_importance_best_novel": {"value": 0.003313, "meaning": "resolved-name entropy, below the 6th conventional (0.003659)", "source": "permutation_importance.json per_feature.resolution_entropy"},
+    "perm_novel_total": {"value": -0.002361, "meaning": "sum over 8 novel features", "source": "permutation_importance.json novel_group_total"},
+    "perm_base_total": {"value": 0.312967, "meaning": "sum over 8 base features", "source": "permutation_importance.json base_group_total"},
+    "drop_one_payload": {"value": [0.079405, 0.022879, 0.143256], "meaning": "recall loss when payload group dropped [point, CI] (only distinguishable drop)", "source": "results/reports/drop_one.json drops.payload"},
+    "drop_one_resolution_relay": {"value": 0.0, "meaning": "recall loss when resolution or relay dropped (CI [0,0])", "source": "drop_one.json drops.resolution/relay"},
+    "drop_one_infection": {"value": [0.004963, 0.0, 0.01279], "meaning": "recall loss when infection dropped", "source": "drop_one.json drops.infection"}
+  },
+
+  "prototype": {
+    "demo_capture": {"value": "CTU-IoT-Malware-Capture-34-1", "meaning": "capture uploaded as op_zeek conn.log", "source": "diagrams/review2/MANIFEST.md; verification/demo34.out.txt"},
+    "demo_flows": {"value": 23145, "display": "23,145", "meaning": "flows read", "source": "verification/demo34.out.txt rows_read"},
+    "demo_windows": {"value": 289, "meaning": "device windows", "source": "verification/demo34.out.txt"},
+    "demo_devices": {"value": 2, "meaning": "devices", "source": "verification/demo34.out.txt"},
+    "demo_relay_windows": {"value": 124, "meaning": "SUSPICIOUS_RELAY_PATTERN windows", "source": "verification/demo34.out.txt"},
+    "demo_conventional_windows": {"value": 9, "meaning": "SUSPICIOUS_CONVENTIONAL_BOTNET_PATTERN windows", "source": "verification/demo34.out.txt"},
+    "demo_alerting_windows": {"value": 133, "meaning": "alerting WINDOWS, coalesced into deduplicated alerts - never '133 alerts'", "source": "verification/demo34.out.txt"},
+    "demo_insufficient_windows": {"value": 156, "meaning": "INSUFFICIENT_TELEMETRY windows (no BENIGN windows: resolution is always gated on conn.log)", "source": "verification/demo34.out.txt"},
+    "demo_severity": {"value": {"LOW": 23, "MEDIUM": 110}, "meaning": "severity of the 133 alerting windows", "source": "verification/demo34.out.txt"},
+    "honeypot_capture": {"value": "CTU-Honeypot-Capture-5-1", "meaning": "benign capture (Zeek bundle)", "source": "data/processed/bundles/CTU-Honeypot-Capture-5-1.observations.csv"},
+    "honeypot_alerting_windows": {"value": [197, 246], "meaning": "[alerting windows, total windows] - known false-alarm limitation", "source": "verification/honeypot.out.txt"},
+    "honeypot_breakdown": {"value": {"relay": 196, "conventional": 1, "benign_or_no_alert": 25, "insufficient": 24, "devices": 24}, "meaning": "verdicts on the benign honeypot capture", "source": "verification/honeypot.out.txt"},
+    "honeypot_relay_hits_at_cap": {"value": [160, 196], "meaning": "relay-rule hits whose ratio sits at the 5.0 cap", "source": "verification/honeypot.out.txt"},
+    "real_benign_fp_check": {"value": "not run", "meaning": "IoT-23 benign false-positive check is future work", "source": "brief"},
+    "generator_seed_robustness": {"value": "not run", "meaning": "future work", "source": "brief; configs/default.yaml:33 lists generator seeds but no result exists in results/"}
+  },
+
+  "tests": {
+    "n_tests": {"value": 782, "meaning": "unittest tests", "source": "verification/count_tests.out.txt"},
+    "n_modules": {"value": 32, "meaning": "test modules", "source": "verification/count_tests.out.txt"},
+    "full_run": {"value": "OK (1 skipped)", "meaning": "per brief; not re-run by Agent 1", "source": "brief"}
+  }
+}

@@ -104,6 +104,52 @@ class IngestOutcome:
         }
 
 
+SCOPE_EXPLICIT = "explicit device list"
+SCOPE_CONFIG = "configured device list (product.device_ips)"
+SCOPE_DOCUMENTED = "documented IoT-23 README device address"
+SCOPE_FALLBACK = "adapter fallback (Zeek local_* if set, else strict RFC 1918)"
+
+
+def resolve_device_scope(cfg, *, device_ips=None, names=()) -> dict:
+    """Which addresses the upload / ingest path scores as devices.
+
+    The product counterpart of the research track's documented device unit
+    (revision round 2, review item R3-NEW-1). In order:
+
+    1. ``device_ips`` passed by the caller (CLI, test);
+    2. ``product.device_ips`` in the configuration, a deployer's asset list;
+    3. a recognised IoT-23 scenario (in the scenario id or file name) whose
+       local README documents the device: that address;
+    4. otherwise ``None``, and the adapter applies its own fallback, which on
+       the product path is strict RFC 1918, never ``ipaddress.is_private``.
+
+    Reads at most one local README. No network access.
+    """
+    from src.config import ROOT
+    from src.ingest import iot23_devices as DU
+
+    if device_ips:
+        return {"basis": SCOPE_EXPLICIT, "device_ips": list(device_ips),
+                "scenario": None, "readme": None}
+    product = cfg.product if "product" in cfg else {}
+    configured = [str(a) for a in (product.get("device_ips") or [])]
+    if configured:
+        return {"basis": SCOPE_CONFIG, "device_ips": configured,
+                "scenario": None, "readme": None}
+    root = product.get("iot23_scenario_root")
+    if root:
+        root = Path(root)
+        if not root.is_absolute():
+            root = ROOT / root
+    doc = DU.documented_for_upload(root, *names)
+    if doc is not None:
+        return {"basis": SCOPE_DOCUMENTED, "device_ips": list(doc.device_ips),
+                "scenario": DU.recognise_iot23_scenario(*names),
+                "readme": doc.readme}
+    return {"basis": SCOPE_FALLBACK, "device_ips": None, "scenario": None,
+            "readme": None}
+
+
 def ingest_observations(path: Path, *, source: str, scenario_id: str,
                         cfg=None, device_ips=None, max_flows: int | None = None):
     """Run the right adapter for ``source`` and return ``(obs, report)``.
@@ -163,10 +209,21 @@ def run_pipeline(path, *, source: str, repo, scenario_id: str | None = None,
                  detail={"source": source, "source_file": display,
                          "scenario_id": scenario_id})
 
+    scope = resolve_device_scope(cfg, device_ips=device_ips,
+                                 names=(scenario_id, display))
     try:
-        obs, report = ingest_observations(
-            path, source=source, scenario_id=scenario_id, cfg=cfg,
-            device_ips=device_ips, max_flows=max_flows)
+        try:
+            obs, report = ingest_observations(
+                path, source=source, scenario_id=scenario_id, cfg=cfg,
+                device_ips=scope["device_ips"], max_flows=max_flows)
+        except PipelineError as exc:
+            if scope["basis"] == SCOPE_DOCUMENTED:
+                raise PipelineError(
+                    f"{exc} (the scenario id or file name names IoT-23 capture "
+                    f"{scope['scenario']}, whose README documents device "
+                    f"{scope['device_ips']}; check that this file is that "
+                    "capture)") from exc
+            raise
     except PipelineError as exc:
         repo.jobs.mark_failed(job_id, utcnow_iso(), str(exc))
         audit.record(A.INGEST_FAIL, actor=actor, target_type="ingestion_job",
@@ -177,6 +234,8 @@ def run_pipeline(path, *, source: str, repo, scenario_id: str | None = None,
         return outcome
 
     outcome.ingest_report = _summarise_report(report)
+    outcome.ingest_report["device_scope"] = {
+        k: v for k, v in scope.items() if k != "readme"}
     writer = AlertWriter(repo, cfg=cfg, audit=audit)
     window_ids = _persist_windows(obs, repo=repo, writer=writer, job_id=job_id,
                                   now=now)

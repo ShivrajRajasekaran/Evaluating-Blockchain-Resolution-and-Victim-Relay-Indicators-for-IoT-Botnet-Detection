@@ -95,6 +95,7 @@ def iot23_availability_markdown() -> str:
 
     total_unavail = len(K.unavailable_features(K.SOURCE_IOT23))
     total_proxy = len(K.proxy_features(K.SOURCE_IOT23))
+    bundle_unavail = len(K.unavailable_features(K.SOURCE_ZEEK_BUNDLE))
     lines += [
         "",
         f"**{total_unavail} of 16 features are unavailable and {total_proxy} are "
@@ -102,6 +103,56 @@ def iot23_availability_markdown() -> str:
         "independent value this project measures — are among them. This is why "
         "the thesis is tested only on Track B (mock), and why Track A measures "
         "false alarms on real benign traffic rather than the thesis itself.",
+        "",
+        f"That count describes the **lightweight** distribution, which ships "
+        f"`conn.log.labeled` alone. Reprocessing the full distribution's packet "
+        f"captures (`scripts/run_zeek.py`) yields the `zeek_bundle` source "
+        f"below, on which **{bundle_unavail} of 16** is unavailable.",
+    ]
+    return "\n".join(lines)
+
+
+def zeek_bundle_availability_markdown() -> str:
+    """Per-group availability for the full Zeek bundle, from the schema.
+
+    The bundle is the only source on which the resolution group is measurable at
+    all: a connection record carries no resolved name, no application-layer
+    protocol and no local service-discovery message, so those behaviours are
+    invisible to `conn.log` by construction rather than by omission.
+
+    Rendering this table beside the IoT-23 one keeps a reader from taking
+    "5 of 16 unavailable" as the project's final position on measurability. It
+    is the conn.log-only position. What measurement on the fuller telemetry
+    actually found is recorded in `docs/limitations.md` § L1a.
+    """
+    summary = K.availability_summary(K.SOURCE_ZEEK_BUNDLE)
+    lines = [
+        "## Zeek-bundle feature availability (conn + dns + http + ssl)",
+        "",
+        "| Group | computable | proxy | unavailable | unavailable features |",
+        "|---|---|---|---|---|",
+    ]
+    for group, cols in K.FEATURE_GROUPS.items():
+        c = summary[group]
+        unavail = [f"`{x}`" for x in cols
+                   if K.FEATURE_AVAILABILITY[K.SOURCE_ZEEK_BUNDLE][x]
+                   == K.AVAIL_UNAVAILABLE]
+        lines.append(
+            f"| {group} | {c[K.AVAIL_COMPUTABLE]} | {c[K.AVAIL_PROXY]} "
+            f"| {c[K.AVAIL_UNAVAILABLE]} | {', '.join(unavail) or '—'} |")
+
+    remaining = K.unavailable_features(K.SOURCE_ZEEK_BUNDLE)
+    lines += [
+        "",
+        f"**{len(remaining)} of 16 features are unavailable on a full bundle**: "
+        f"{', '.join(f'`{x}`' for x in remaining)}. That one needs plaintext "
+        "payload inspection, which no amount of additional protocol logging "
+        "supplies — it is permanently unavailable, not merely missing here.",
+        "",
+        "Measurability is not the same as presence. IoT-23 predates "
+        "blockchain-anchored C2, so the resolution features are measurable on "
+        "this source and were measured as **zero on every window**. See "
+        "`docs/limitations.md` § L1a.",
     ]
     return "\n".join(lines)
 
@@ -115,6 +166,7 @@ def feature_catalogue_document() -> str:
         "for IoT Botnet Detection.",
         feature_catalogue_markdown(),
         iot23_availability_markdown(),
+        zeek_bundle_availability_markdown(),
         "---",
         "*Regenerated from the schema by `python -m src.reports.generate_docs`. "
         "Edit `src/schema/columns.py`, not this file.*",

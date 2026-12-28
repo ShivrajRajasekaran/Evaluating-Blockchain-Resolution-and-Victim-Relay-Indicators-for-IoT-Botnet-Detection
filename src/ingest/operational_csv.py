@@ -76,7 +76,7 @@ from .iot23 import (
     Z_TS, Z_ORIG_H, Z_ORIG_P, Z_RESP_H, Z_RESP_P, Z_PROTO, Z_DURATION,
     Z_ORIG_BYTES, Z_RESP_BYTES, Z_CONN_STATE, Z_ORIG_PKTS, Z_ORIG_IP_BYTES,
     Z_RESP_PKTS, Z_RESP_IP_BYTES,
-    IoT23Error, identify_devices, normalise_orientation,
+    FALLBACK_RFC1918, IoT23Error, identify_devices, normalise_orientation,
 )
 from .operational_zeek import OperationalIngestError
 
@@ -471,7 +471,10 @@ def ingest(input_path: str | Path, *, source: str, scenario_id: str,
         stats.rows_skipped_malformed = max(0, data_lines - n)
 
     try:
-        scan = identify_devices(raw, explicit=device_ips)
+        # Product device unit: explicit list, else strict RFC 1918 (never the
+        # broad is_private rule). Same as the operational Zeek adapter.
+        scan = identify_devices(raw, explicit=device_ips,
+                                fallback=FALLBACK_RFC1918)
         flows, orient = normalise_orientation(raw, scan.devices, stats)
     except IoT23Error as exc:
         raise OperationalIngestError(str(exc)) from exc

@@ -77,3 +77,32 @@ results/walkthrough/
 # ---- report working files --------------------------------------------------
 *.docx.template-backup
 ~$*.docx
+
+# ---- personal, college and paper files (never published) ------------------
+# Office documents and PDFs at the repository root: review reports, slides,
+# paper drafts and other people's files. The paper is under review.
+/*.docx
+/*.pptx
+/*.pdf
+/*.template-backup
+/ANYRUN_Malware_Analysis_Research.md
+final_papers/
+backups/
+docs/ieee-paper-*.md
+docs/review2-peer-review/
+docs/turnitin/
+docs/mentor-defense-guide.md
+# raw screenshots (the audit page shows login names); README copies live in img/
+diagrams/review2/screens/
+# local tool caches
+.archify/
+.playwright-cli/
+.ua/
+# paper-building tooling and paper text (author emails, tables, references)
+scripts/ieee_review2_build/
+scripts/fill_ieee_template.py
+scripts/link_ieee_citations.py
+scripts/update_paper_results.py
+diagrams/ieee/tables.md
+diagrams/ieee/references.md
+diagrams/ieee/equations.md

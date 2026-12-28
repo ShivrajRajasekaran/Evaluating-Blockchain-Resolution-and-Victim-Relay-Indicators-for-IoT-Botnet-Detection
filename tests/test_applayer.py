@@ -224,7 +224,100 @@ class Alignment(unittest.TestCase):
         self.assertTrue(res.features.index.equals(keys))
         # only the (DEV, W0) row saw the gateway
         self.assertEqual(res.features["rpc_endpoint_ratio"].iloc[0], 1.0)
-        self.assertEqual(res.features["rpc_endpoint_ratio"].iloc[1], 0.0)
+        # ("10.0.0.9", W0) had no session at all. Its contact RATE is a measured
+        # zero (ssl.log exists), but its PROPORTION is 0/0 and must be NaN.
+        # Revision R1: this assertion previously expected 0.0, which was the
+        # 0/0-recorded-as-zero defect (review item P0-2).
+        self.assertEqual(res.features["ens_query_rate"].iloc[1], 0.0)
+        self.assertTrue(np.isnan(res.features["rpc_endpoint_ratio"].iloc[1]))
+
+
+class DenominatorsRevisionR1(unittest.TestCase):
+    """Review item P0-2 / P1-11: an undefined value is NaN, not a measured 0.
+
+    Pins two behaviours that were wrong before revision R1:
+      * the gateway-session proportion of a window with NO session is 0/0 and
+        must be NaN even when the capture has ssl.log or http.log;
+      * a window with SSDP discovery but no http.log cannot show a mapping
+        request and must stay NaN rather than be turned into 0.0.
+    """
+
+    @staticmethod
+    def _flows(rows) -> pd.DataFrame:
+        """rows: (device, window_start, dst_port)"""
+        return pd.DataFrame(rows, columns=[W.F_DEVICE_ID, W.WINDOW_START,
+                                           W.F_DST_PORT])
+
+    def test_session_less_window_proportion_is_nan_with_ssl_present(self):
+        keys = _keys((DEV, W0), (DEV, W1))
+        bundle = {"ssl.log": _ssl([(TS0 + 3, DEV, "example.com")])}
+        res = A.derive_applayer(bundle, keys, params=PARAMS)
+        f = res.features
+        # W0 had a session: both are measured zeros.
+        self.assertEqual(f["ens_query_rate"].iloc[0], 0.0)
+        self.assertEqual(f["rpc_endpoint_ratio"].iloc[0], 0.0)
+        # W1 had none: the rate is a measured 0, the proportion is undefined.
+        self.assertEqual(f["ens_query_rate"].iloc[1], 0.0)
+        self.assertTrue(np.isnan(f["rpc_endpoint_ratio"].iloc[1]))
+
+    def test_session_less_window_proportion_is_nan_with_http_present(self):
+        keys = _keys((DEV, W0), (DEV, W1))
+        bundle = {"http.log": _http([(TS0 + 3, DEV, "example.com", "/x")])}
+        res = A.derive_applayer(bundle, keys, params=PARAMS)
+        self.assertEqual(res.features["rpc_endpoint_ratio"].iloc[0], 0.0)
+        self.assertTrue(np.isnan(res.features["rpc_endpoint_ratio"].iloc[1]))
+
+    def test_window_with_only_unnamed_sessions_has_nan_proportion(self):
+        # Zeek's "-" SNI is not a host, so a window holding only such sessions
+        # has no denominator either.
+        keys = _keys((DEV, W0))
+        bundle = {"ssl.log": _ssl([(TS0 + 3, DEV, "-")])}
+        res = A.derive_applayer(bundle, keys, params=PARAMS)
+        self.assertTrue(np.isnan(res.features["rpc_endpoint_ratio"].iloc[0]))
+        self.assertEqual(res.features["ens_query_rate"].iloc[0], 0.0)
+
+    def test_ssdp_without_http_log_stays_nan(self):
+        keys = _keys((DEV, W0), (DEV, W1))
+        flows = self._flows([(DEV, W0, 1900)])
+        bundle = {"ssl.log": _ssl([(TS0 + 3, DEV, "example.com")])}
+        res = A.derive_applayer(bundle, keys, params=PARAMS,
+                                windowed_flows=flows)
+        self.assertTrue(res.features["upnp_addportmapping"].isna().all())
+        self.assertEqual(res.diagnostics["ssdp_windows"], 1)
+
+    def test_ssdp_with_no_logs_at_all_stays_nan(self):
+        keys = _keys((DEV, W0))
+        flows = self._flows([(DEV, W0, 1900)])
+        res = A.derive_applayer({}, keys, params=PARAMS, windowed_flows=flows)
+        self.assertTrue(np.isnan(res.features["upnp_addportmapping"].iloc[0]))
+
+    def test_ssdp_with_http_log_but_no_marker_is_measured_zero(self):
+        keys = _keys((DEV, W0))
+        flows = self._flows([(DEV, W0, 1900)])
+        bundle = {"http.log": _http([(TS0 + 3, DEV, "example.com", "/x")])}
+        res = A.derive_applayer(bundle, keys, params=PARAMS,
+                                windowed_flows=flows)
+        self.assertEqual(res.features["upnp_addportmapping"].iloc[0], 0.0)
+
+    def test_denominator_diagnostics_count_windows(self):
+        keys = _keys((DEV, W0), (DEV, W1), ("10.0.0.9", W0))
+        bundle = {
+            "ssl.log": _ssl([(TS0 + 1, DEV, "eth.llamarpc.com")]),
+            "http.log": _http([(int(W1.timestamp()) + 1, DEV, "a.example",
+                                "/x")]),
+        }
+        res = A.derive_applayer(bundle, keys, params=PARAMS)
+        d = res.diagnostics
+        self.assertEqual(d["windows_with_session"], 2)
+        self.assertEqual(d["windows_with_gateway_contact"], 1)
+        self.assertEqual(d["windows_with_http_request"], 1)
+        self.assertEqual(d["windows_with_ssl_record"], 1)
+        self.assertEqual(d["ssl_records"], 1)
+        self.assertIsNone(d["dns_records"])
+        # measured counts agree with the denominators
+        f = res.features
+        self.assertEqual(int(f["rpc_endpoint_ratio"].notna().sum()), 2)
+        self.assertEqual(int(f["ens_query_rate"].notna().sum()), 3)
 
 
 class BundleReading(unittest.TestCase):

@@ -58,6 +58,7 @@ from .iot23 import (IoT23Error, REQUIRED_FIELDS, OPTIONAL_FIELDS, Z_LABEL,
                     _label_columns, identify_devices, normalise_orientation,
                     resolve_window_labels)
 from . import iot23_labels as L
+from . import iot23_devices as DU
 
 SOURCE = K.SOURCE_ZEEK_BUNDLE
 
@@ -93,15 +94,24 @@ def _find_labelled_conn(scenario_dir: Path) -> Path:
 def ingest(bundle_dir: str | Path, scenario_dir: str | Path, *,
            scenario_id: str, device_ips: list[str] | None = None,
            max_flows: int | None = None,
-           config_path: str | Path | None = None
+           config_path: str | Path | None = None,
+           device_unit: str = DU.UNIT_AUTO,
            ) -> tuple[pd.DataFrame, dict]:
     """Build one observation frame from a Zeek bundle plus its labelled conn log.
 
     ``bundle_dir``   directory of regenerated logs (conn/dns/http/ssl)
     ``scenario_dir`` the original IoT-23 scenario folder, for conn.log.labeled
+    ``device_unit``  which addresses count as devices when ``device_ips`` is
+                     not given (see ``ingest/iot23_devices.py``):
+                     "documented" = the README's device address(es),
+                     "local" = strict RFC 1918 hosts, "auto" = the original
+                     private-address fallback (kept for comparison).
 
     Returns ``(observations, report)``. Nothing is written; the CLI does that.
     """
+    if device_unit not in DU.DEVICE_UNITS:
+        raise BundleError(f"unknown device_unit {device_unit!r}; expected one "
+                          f"of {DU.DEVICE_UNITS}")
     cfg = load_config(config_path)
     params = D.DeriveParams.from_config(cfg.iot23)
     res_params = A.ResolutionParams.from_config(cfg.resolution)
@@ -143,11 +153,33 @@ def ingest(bundle_dir: str | Path, scenario_dir: str | Path, *,
         _raw_label=[L.raw_label_string(a, b) for a, b in zip(coarse, detail)],
     )
 
+    documented = DU.documented_devices(scenario_dir)
+    explicit = list(device_ips) if device_ips else None
+    unit_used = "explicit" if explicit else device_unit
+    if explicit is None and device_unit == DU.UNIT_DOCUMENTED:
+        if not documented.device_ips:
+            raise BundleError(
+                f"device_unit='documented' but {scenario_dir} has no README "
+                "line naming the device address; pass device_ips explicitly")
+        explicit = list(documented.device_ips)
+    elif explicit is None and device_unit == DU.UNIT_LOCAL:
+        from .iot23 import Z_ORIG_H, Z_RESP_H
+        explicit = DU.local_hosts(pd.unique(pd.concat(
+            [raw[Z_ORIG_H].astype(str), raw[Z_RESP_H].astype(str)],
+            ignore_index=True)))
+        if not explicit:
+            raise BundleError("device_unit='local' but no RFC 1918 address "
+                              "appears in this capture")
+
     try:
-        scan = identify_devices(raw, explicit=device_ips)
+        scan = identify_devices(raw, explicit=explicit)
         flows, orient = normalise_orientation(raw, scan.devices, stats)
     except IoT23Error as exc:
         raise BundleError(str(exc)) from exc
+    if unit_used == DU.UNIT_DOCUMENTED:
+        scan.basis = "documented IoT-23 README device address"
+    elif unit_used == DU.UNIT_LOCAL:
+        scan.basis = "strict RFC 1918 local addresses"
 
     windowed = W.assign_windows(flows[W.FLOW_COLS])
 
@@ -203,6 +235,8 @@ def ingest(bundle_dir: str | Path, scenario_dir: str | Path, *,
 
     report = _report(bundle_dir, labelled, scenario_id, stats, scan, orient,
                      derived.diagnostics, app, obs, max_flows)
+    report["device_unit"] = unit_used
+    report["documented"] = documented.as_dict()
     return obs, report
 
 
@@ -271,6 +305,10 @@ def main(argv=None) -> int:
                    help="original IoT-23 scenario folder (for conn.log.labeled)")
     p.add_argument("--scenario-id", required=True)
     p.add_argument("--device-ip", action="append", default=None)
+    p.add_argument("--device-unit", choices=DU.DEVICE_UNITS,
+                   default=DU.UNIT_DOCUMENTED,
+                   help="device rule when --device-ip is not given "
+                        "(default: the README's documented device address)")
     p.add_argument("--max-flows", type=int, default=None)
     p.add_argument("--out", default=None)
     p.add_argument("--config", default=None)
@@ -281,7 +319,8 @@ def main(argv=None) -> int:
                          scenario_id=args.scenario_id,
                          device_ips=args.device_ip,
                          max_flows=args.max_flows,
-                         config_path=args.config)
+                         config_path=args.config,
+                         device_unit=args.device_unit)
     out = Path(args.out) if args.out else _default_out(args.scenario_id)
     write_observations(obs, out)
 

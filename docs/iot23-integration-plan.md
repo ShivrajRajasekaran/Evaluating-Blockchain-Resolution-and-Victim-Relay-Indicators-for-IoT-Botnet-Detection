@@ -40,6 +40,13 @@ IoT-23's lightweight distribution ships Zeek **`conn.log.labeled` only** — no
   `rpc_endpoint_ratio`, `login_burst_count`.
 - Both **resolution** and **relay** — the groups the thesis is about — are among
   the unavailable/proxy features. This is *why* the thesis is tested on Track B.
+- **This applies to the lightweight distribution only.** The full distribution
+  keeps the packet captures; `scripts/run_zeek.py` regenerates the application
+  -layer logs from them, and `src/ingest/zeek_bundle.py` ingests the result as
+  `zeek_bundle`, where just `rc4_string_score` is unavailable. The thesis still
+  cannot be tested on Track A (IoT-23 contains no instance of the phenomenon),
+  but the resolution features become *measurable* — and were measured. See
+  `docs/limitations.md` § L1a.
 - The per-row missing-feature floor is **6 of 16, not 5**, on any capture without
   resolver traffic (`rpc_endpoint_ratio` becomes `NaN` there too — see
   `docs/limitations.md` L7). The ingest report states the missing count as a

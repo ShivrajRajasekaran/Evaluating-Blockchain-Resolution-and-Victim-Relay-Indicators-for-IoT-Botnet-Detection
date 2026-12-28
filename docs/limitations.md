@@ -21,16 +21,60 @@ IoT-botnet features. That question is answered in this project on **synthetic
 
 The reason is structural, not a matter of effort or budget. IoT-23, the real
 labelled dataset used here, was captured in 2018–2019 and predates
-blockchain-anchored C2. Its captures contain **no instance of the phenomenon**.
-Five of the sixteen features are therefore not merely unmeasured in Track A, they
-are unmeasurable:
+blockchain-anchored C2. Its captures contain **no instance of the phenomenon**,
+and carry no label for it. No public dataset known to this project contains
+labelled blockchain-resolved C2 traffic. Constructing one would require capturing
+live malware C2, which § *Ethics and containment* prohibits. That constraint is
+unchanged and is why the incremental-value experiment cannot run on Track A.
+
+### L1a. Revised: four of the five are now measurable, and were measured
+
+An earlier version of this section stated that five features are *unmeasurable*
+on real data:
 
     ens_query_rate, resolution_entropy, serverlist_pull,
     upnp_addportmapping, rc4_string_score
 
-No public dataset known to this project contains labelled blockchain-resolved C2
-traffic. Constructing one would require capturing live malware C2, which
-§ *Ethics and containment* prohibits.
+That was a statement about **telemetry, not about the world**, and it was scoped
+to a pipeline that read `conn.log` alone. A connection record carries no resolved
+name, no application-layer protocol and no local service-discovery message, so
+those four behaviours were invisible to it by construction.
+
+`src/ingest/zeek_bundle.py` removes that limit. By reprocessing the IoT-23 full
+distribution's packet captures locally (`scripts/run_zeek.py`) the pipeline
+obtains `dns.log`, `http.log` and `ssl.log` alongside `conn.log`, and on that
+source `unavailable_features()` returns **one** entry, not five:
+
+| Source | Unmeasurable features |
+|---|---|
+| `op_zeek` / `iot23` (conn.log only) | 5 of 16 |
+| `zeek_bundle` (conn + dns + http + ssl) | **1 of 16** — `rc4_string_score` only |
+
+`rc4_string_score` remains permanently unavailable because it requires plaintext
+payload inspection, which no volume of additional protocol logging supplies.
+
+**What measurement then found.** Across 12 complete bundles — 9,959
+device-windows, 4,854 devices:
+
+| Feature | Windows measured | Windows non-zero |
+|---|---|---|
+| `ens_query_rate` | 8,960 / 9,959 | **0** |
+| `rpc_endpoint_ratio` | 8,960 / 9,959 | **0** |
+| `serverlist_pull` | 8,960 / 9,959 | **0** |
+| `upnp_addportmapping` | 8,960 / 9,959 | **0** |
+| `resolution_entropy` | 564 / 9,959 | 561 |
+
+Four of the features are measured and **identically zero on every window**. A
+feature with zero variance cannot contribute to any classifier, by construction
+rather than by experiment.
+
+**Why this is a stronger statement than the one it replaces.** *"We could not
+measure these indicators"* is a limitation of the instrument. *"We measured these
+indicators across 9,959 windows of real IoT botnet traffic and they are absent"*
+is a finding about IoT-23 — consistent with its 2018–2019 capture date, and now
+demonstrated rather than assumed. The claim boundary is unchanged: absence in
+IoT-23 is evidence about IoT-23, not evidence that the techniques are rare in
+2026 traffic.
 
 **What this means for the reader.** The incremental-value result is a statement
 about a *generative model* of the phenomenon — about whether these indicator

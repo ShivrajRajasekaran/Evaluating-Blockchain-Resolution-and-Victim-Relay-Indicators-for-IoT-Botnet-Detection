@@ -42,6 +42,21 @@ IoT-23's lightweight distribution ships Zeek `conn.log.labeled` only — no `dns
 
 **5 of 16 features are unavailable and 2 are proxies on IoT-23.** Both resolution and relay — the groups whose independent value this project measures — are among them. This is why the thesis is tested only on Track B (mock), and why Track A measures false alarms on real benign traffic rather than the thesis itself.
 
+That count describes the **lightweight** distribution, which ships `conn.log.labeled` alone. Reprocessing the full distribution's packet captures (`scripts/run_zeek.py`) yields the `zeek_bundle` source below, on which **1 of 16** is unavailable.
+
+## Zeek-bundle feature availability (conn + dns + http + ssl)
+
+| Group | computable | proxy | unavailable | unavailable features |
+|---|---|---|---|---|
+| resolution | 4 | 0 | 0 | — |
+| relay | 4 | 0 | 0 | — |
+| infection | 3 | 1 | 0 | — |
+| payload | 3 | 0 | 1 | `rc4_string_score` |
+
+**1 of 16 features are unavailable on a full bundle**: `rc4_string_score`. That one needs plaintext payload inspection, which no amount of additional protocol logging supplies — it is permanently unavailable, not merely missing here.
+
+Measurability is not the same as presence. IoT-23 predates blockchain-anchored C2, so the resolution features are measurable on this source and were measured as **zero on every window**. See `docs/limitations.md` § L1a.
+
 ---
 
 *Regenerated from the schema by `python -m src.reports.generate_docs`. Edit `src/schema/columns.py`, not this file.*

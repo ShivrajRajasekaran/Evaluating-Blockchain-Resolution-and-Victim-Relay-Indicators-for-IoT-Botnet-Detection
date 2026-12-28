@@ -52,8 +52,8 @@ from src.schema import columns as K
 from . import zeek
 # One home for orientation and the Zeek field names; reused, never forked.
 from .iot23 import (REQUIRED_FIELDS, OPTIONAL_FIELDS, Z_LABEL, Z_DETAILED_LABEL,
-                    Z_DETAILED_LABEL_ALT, IoT23Error, identify_devices,
-                    normalise_orientation)
+                    Z_DETAILED_LABEL_ALT, FALLBACK_RFC1918, IoT23Error,
+                    identify_devices, normalise_orientation)
 
 SOURCE = K.SOURCE_OP_ZEEK
 
@@ -130,7 +130,10 @@ def ingest(input_path: str | Path, *, scenario_id: str,
     raw = raw.assign(_raw_label="")
 
     try:
-        scan = identify_devices(raw, explicit=device_ips)
+        # Product device unit: an explicit list wins; otherwise strict RFC 1918,
+        # never the broad is_private rule (0/8, 240/4, link-local, ::, ...).
+        scan = identify_devices(raw, explicit=device_ips,
+                                fallback=FALLBACK_RFC1918)
         flows, orient = normalise_orientation(raw, scan.devices, stats)
     except IoT23Error as exc:
         raise OperationalIngestError(str(exc)) from exc

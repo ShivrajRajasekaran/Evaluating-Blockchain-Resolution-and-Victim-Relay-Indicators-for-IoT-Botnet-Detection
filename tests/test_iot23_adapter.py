@@ -301,6 +301,23 @@ class TestReading(_TempCase):
 class TestRefusals(_TempCase):
     """Each of these would otherwise emit a table that looks like a result."""
 
+    def test_the_distributed_fused_label_header_is_read_not_refused(self):
+        # The real files declare "tunnel_parents   label   detailed-label" as ONE
+        # tab field, in the header and in every row. Until 2026-11-24 the adapter
+        # took that for a plain conn.log and refused every real capture.
+        path = self.log(standard_rows())
+        fixed = []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.startswith("#") or line.startswith(("#fields", "#types")):
+                cells = line.split("\t")
+                line = "\t".join(cells[:-3] + ["   ".join(cells[-3:])])
+            fixed.append(line)
+        path.write_text("\n".join(fixed) + "\n", encoding="utf-8")
+        obs, _ = iot23.ingest(path, scenario_id="TEST-1")
+        plain, _ = iot23.ingest(self.log(standard_rows(), name="plain.labeled"),
+                                scenario_id="TEST-1")
+        self.assertEqual(list(obs[K.RESEARCH_CLASS]), list(plain[K.RESEARCH_CLASS]))
+
     def test_a_plain_conn_log_is_refused(self):
         # Unlabelled flows cannot be given a class. Defaulting them to benign
         # would fabricate a benign population out of unknown traffic and deflate

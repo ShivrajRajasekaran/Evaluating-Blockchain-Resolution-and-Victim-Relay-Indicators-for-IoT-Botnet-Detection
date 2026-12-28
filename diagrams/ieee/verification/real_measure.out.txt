@@ -1,0 +1,22 @@
+captures 12 windows 9959 devices 4854
+devices (scenario,device) pairs 4865
+{'zeek_bundle': 9959}
+{'benign_real': 0.7025, 'traditional_botnet_activity': 0.2237, 'traditional_c2': 0.0738}
+{'benign_real': 6996, 'traditional_botnet_activity': 2228, 'traditional_c2': 735}
+ens_query_rate         measured=  8960 nonzero=     0
+rpc_endpoint_ratio     measured=  8960 nonzero=     0
+resolution_entropy     measured=   564 nonzero=   561
+serverlist_pull        measured=  8960 nonzero=     0
+bidir_flow_duration    measured=  9959 nonzero=  2952
+flow_fanout            measured=  9959 nonzero=  2952
+upnp_addportmapping    measured=  8960 nonzero=     0
+updownlink_ratio       measured=  3928 nonzero=  3912
+login_burst_count      measured=  9959 nonzero=  1960
+scan_rate              measured=  9959 nonzero=  5148
+distinct_dst_ports     measured=  9959 nonzero=  5148
+failed_conn_ratio      measured=  5148 nonzero=  3914
+beacon_interval        measured=  4244 nonzero=  4244
+beacon_jitter          measured=  3647 nonzero=  3647
+rc4_string_score       measured=     0 nonzero=     0
+mean_pkt_size          measured=  9959 nonzero=  9959
+updownlink at cap 5.0: 1117 of measured 3928

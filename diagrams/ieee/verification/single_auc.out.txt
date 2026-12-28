@@ -1,0 +1,19 @@
+9200 920 0.14543478260869566
+{'benign_mock': 7862, 'combined_mock': 525, 'victim_relay_mock': 419, 'blockchain_resolution_mock': 394}
+0.935 payload rc4_string_score
+0.914 payload beacon_jitter
+0.888 infection failed_conn_ratio
+0.883 infection login_burst_count
+0.881 infection scan_rate
+0.797 infection distinct_dst_ports
+0.741 relay bidir_flow_duration
+0.737 resolution rpc_endpoint_ratio
+0.720 resolution ens_query_rate
+0.710 relay flow_fanout
+0.694 resolution resolution_entropy
+0.686 relay updownlink_ratio
+0.658 payload mean_pkt_size
+0.629 resolution serverlist_pull
+0.559 relay upnp_addportmapping
+0.543 payload beacon_interval
+{'n_train': 4600, 'n_val': 1840, 'n_test': 2760}

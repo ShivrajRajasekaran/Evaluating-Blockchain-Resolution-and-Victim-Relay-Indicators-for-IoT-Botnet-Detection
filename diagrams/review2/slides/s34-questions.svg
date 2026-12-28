@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="295.2pt" height="195.84pt" viewBox="0 0 295.2 195.84" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-05T19:08:59.500872</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 195.84 
+L 295.2 195.84 
+L 295.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 147.6 184.32 
+C 170.513548 184.32 192.491701 175.216351 208.694026 159.014026 
+C 224.896351 142.811701 234 120.833548 234 97.92 
+C 234 75.006452 224.896351 53.028299 208.694026 36.825974 
+C 192.491701 20.623649 170.513548 11.52 147.6 11.52 
+C 124.686452 11.52 102.708299 20.623649 86.505974 36.825974 
+C 70.303649 53.028299 61.2 75.006452 61.2 97.92 
+C 61.2 120.833548 70.303649 142.811701 86.505974 159.014026 
+C 102.708299 175.216351 124.686452 184.32 147.6 184.32 
+z
+" clip-path="url(#p859c7f59c7)" style="fill: #f4a64b"/>
+   </g>
+   <g id="text_1">
+    <!-- ? -->
+    <g style="fill: #ffffff" transform="translate(122.110937 128.3) scale(1.1 -1.1)">
+     <defs>
+      <path id="Calibri-Bold-34d" d="M 2706 3088 
+Q 2706 2831 2632 2625 
+Q 2559 2419 2426 2269 
+Q 2294 2119 2108 2028 
+Q 1922 1938 1697 1913 
+L 1672 1303 
+Q 1669 1247 1583 1219 
+Q 1497 1191 1334 1191 
+Q 1231 1191 1161 1195 
+Q 1091 1200 1050 1212 
+Q 1009 1225 990 1247 
+Q 972 1269 969 1303 
+L 941 2041 
+Q 938 2141 950 2203 
+Q 963 2266 995 2303 
+Q 1028 2341 1078 2355 
+Q 1128 2369 1197 2369 
+L 1241 2369 
+Q 1406 2369 1526 2422 
+Q 1647 2475 1725 2562 
+Q 1803 2650 1839 2769 
+Q 1875 2888 1875 3022 
+Q 1875 3172 1833 3297 
+Q 1791 3422 1705 3512 
+Q 1619 3603 1489 3651 
+Q 1359 3700 1184 3700 
+Q 1025 3700 903 3669 
+Q 781 3638 693 3600 
+Q 606 3563 548 3531 
+Q 491 3500 459 3500 
+Q 438 3500 419 3514 
+Q 400 3528 387 3565 
+Q 375 3603 367 3672 
+Q 359 3741 359 3847 
+Q 359 3956 368 4006 
+Q 378 4056 409 4087 
+Q 441 4119 528 4161 
+Q 616 4203 737 4239 
+Q 859 4275 1009 4300 
+Q 1159 4325 1322 4325 
+Q 1691 4325 1953 4223 
+Q 2216 4122 2383 3950 
+Q 2550 3778 2628 3556 
+Q 2706 3334 2706 3088 
+z
+M 1781 409 
+Q 1781 281 1761 193 
+Q 1741 106 1689 53 
+Q 1638 0 1552 -23 
+Q 1466 -47 1341 -47 
+Q 1209 -47 1125 -23 
+Q 1041 0 989 53 
+Q 938 106 917 193 
+Q 897 281 897 409 
+Q 897 541 917 630 
+Q 938 719 989 773 
+Q 1041 828 1125 851 
+Q 1209 875 1341 875 
+Q 1466 875 1552 851 
+Q 1638 828 1689 773 
+Q 1741 719 1761 630 
+Q 1781 541 1781 409 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Calibri-Bold-34d"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p859c7f59c7">
+   <rect x="0" y="0" width="295.2" height="195.84"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,7 @@
+n benign val 1565 k 15
+benign val vote hist [(np.int64(0), 528), (np.int64(1), 635), (np.int64(2), 296), (np.int64(3), 90), (np.int64(4), 13), (np.int64(5), 3)]
+{'threshold': 0.5714285714285715, 'target_fpr': 0.01, 'val_fpr_achieved': 0.001917, 'val_recall_achieved': 0.421818, 'val_precision_achieved': 0.97479, 'score_is_coarse': True}
+4/7 = 0.5714285714285714  nextafter= np.float64(0.5714285714285715)
+min votes flagged on test: 5
+{'tp': 117, 'tn': 2353, 'fp': 4, 'fn': 286, 'n_positive': 403, 'n_negative': 2357, 'precision': 0.966942, 'recall': 0.290323, 'f1': 0.446565, 'specificity': 0.998303, 'fpr': 0.001697, 'threshold': 0.5714285714285715, 'roc_auc': 0.884571}
+test vote hist malicious [(np.int64(0), 17), (np.int64(1), 33), (np.int64(2), 47), (np.int64(3), 94), (np.int64(4), 95), (np.int64(5), 75), (np.int64(6), 34), (np.int64(7), 8)]

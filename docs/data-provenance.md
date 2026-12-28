@@ -59,6 +59,13 @@ project — a capture must be placed on disk under the approval process in
 so **five of the sixteen features are not derivable from it** and are emitted as
 `NaN` (`docs/feature-catalogue.md`).
 
+That count is a property of the *lightweight* distribution, not of IoT-23. The
+**full** distribution retains the packet captures, and `scripts/run_zeek.py`
+reprocesses them locally to regenerate `dns.log`, `http.log` and `ssl.log`. On
+the resulting `zeek_bundle` source only **one** feature is unavailable
+(`rc4_string_score`, which needs plaintext payload). See `docs/limitations.md`
+§ L1a for what measurement on that fuller telemetry actually found.
+
 Crucially, IoT-23 predates blockchain-anchored C2 and contains **no** instance of
 the phenomenon. Track A therefore cannot test the thesis; it measures false
 alarms and conventional-botnet separability. Its labels are the *dataset authors'*

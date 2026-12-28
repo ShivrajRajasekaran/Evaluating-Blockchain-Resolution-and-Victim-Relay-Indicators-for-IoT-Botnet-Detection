@@ -289,6 +289,16 @@ product:
   # The only directory scripts/ingest_file.py will read from, besides an
   # authenticated upload. Nothing else on disk is ever opened for ingest.
   input_dir: "data/authorised_input"
+  # Device unit on the upload / ingest path (revision round 2, R3-NEW-1).
+  # 1. device_ips: an explicit asset list. Non-empty -> only these addresses
+  #    are scored. Empty -> fall through.
+  # 2. An upload whose scenario id or file name names an IoT-23 scenario (e.g.
+  #    CTU-Honeypot-Capture-5-1) is scored on the device address documented in
+  #    that scenario's local README under iot23_scenario_root.
+  # 3. Otherwise strict RFC 1918 IPv4 (10/8, 172.16/12, 192.168/16). Python's
+  #    broad is_private rule (0/8, 240/4, link-local, ::, ...) is never used here.
+  device_ips: []
+  iot23_scenario_root: "references/iot_23_datasets_full/opt/Malware-Project/BigDataset/IoTScenarios"
   # Attached to any run over operational telemetry: unlabelled => review-only.
   operational_note: >-
     Operational telemetry is unlabelled, enterprise-owned network metadata. The
