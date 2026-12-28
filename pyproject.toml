@@ -17,7 +17,7 @@ device-window features, applies transparent rules, and raises explainable, \
 auditable review alerts. It never confirms compromise and never trains on the \
 data it ingests."""
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { text = "Proprietary — internal use only" }
 keywords = ["network-security", "detection", "iot", "defensive-security"]
 

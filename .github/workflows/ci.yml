@@ -1,8 +1,8 @@
 # .github/workflows/ci.yml — continuous integration.
 #
-# WRITTEN, NOT RUN. This repository has no GitHub remote in this build; the
-# workflow is here so CI is a reviewed artefact rather than something assembled
-# in a hurry the day it is needed.
+# Runs on every push to main and on pull requests. Python 3.13 matches the
+# version the reported results were produced with; the pinned packages in
+# requirements.txt (numpy 2.5, scipy 1.18) need Python 3.12 or newer.
 #
 # WHAT IT ENFORCES, beyond "the tests pass"
 #   * The containment guarantee, as its own reported step. If a future change
@@ -33,12 +33,12 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: "3.13"
           cache: pip
 
       - name: Install dependencies
@@ -104,9 +104,9 @@ jobs:
     continue-on-error: true
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: "3.13"
       - run: pip install ruff
       - run: ruff check src scripts tests

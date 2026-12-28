@@ -14,7 +14,7 @@
 [![SQLite](https://img.shields.io/badge/SQLite-local-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 
 [![Tests](https://img.shields.io/badge/Tests-825%20passing-success?style=for-the-badge)](tests/)
-[![Paper](https://img.shields.io/badge/IEEE%20Paper-Read%20the%20PDF-orange?style=for-the-badge&logo=ieee&logoColor=white)](paper/IoT-Botnet-Indicators-Paper.pdf)
+[![Paper](https://img.shields.io/badge/IEEE%20Paper-Read%20the%20PDF-orange?style=for-the-badge&logo=ieee&logoColor=white)](https://github.com/ShivrajRajasekaran/Evaluating-Blockchain-Resolution-and-Victim-Relay-Indicators-for-IoT-Botnet-Detection/raw/main/paper/IoT-Botnet-Indicators-Paper.pdf)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-yellow?style=for-the-badge)]()
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
@@ -90,7 +90,7 @@ This project            →  Measure which logs can even see that behaviour, the
 
 <div align="center">
 
-<a href="paper/IoT-Botnet-Indicators-Paper.pdf"><img src="img/paper-preview.jpg" alt="Paper preview" width="100%"/></a>
+<a href="https://github.com/ShivrajRajasekaran/Evaluating-Blockchain-Resolution-and-Victim-Relay-Indicators-for-IoT-Botnet-Detection/raw/main/paper/IoT-Botnet-Indicators-Paper.pdf"><img src="img/paper-preview.jpg" alt="Paper preview" width="100%"/></a>
 
 ### Evaluating Blockchain Name-Resolution and Victim-Relay Indicators for IoT Botnet Detection
 
@@ -98,7 +98,7 @@ This project            →  Measure which logs can even see that behaviour, the
 <br/>
 Saveetha Engineering College, Chennai · IEEE conference format · 8 pages · 4 figures · 4 tables · 17 references
 
-[![Read the paper](https://img.shields.io/badge/📄%20Read%20the%20paper-PDF-E63946?style=for-the-badge)](paper/IoT-Botnet-Indicators-Paper.pdf)
+[![Read the paper](https://img.shields.io/badge/📄%20Read%20the%20paper-PDF-E63946?style=for-the-badge)](https://github.com/ShivrajRajasekaran/Evaluating-Blockchain-Resolution-and-Victim-Relay-Indicators-for-IoT-Botnet-Detection/raw/main/paper/IoT-Botnet-Indicators-Paper.pdf)
 [![Status](https://img.shields.io/badge/Status-Submitted%20%C2%B7%20Under%20Review-orange?style=for-the-badge)]()
 
 </div>
