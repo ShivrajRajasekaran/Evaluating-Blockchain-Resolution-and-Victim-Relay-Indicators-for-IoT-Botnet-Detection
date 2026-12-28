@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=200&section=header&text=IoT%20Botnet%20Indicators&fontSize=58&fontColor=fff&animation=twinkling&fontAlignY=35&desc=Blockchain%20Name-Resolution%20%26%20Victim-Relay%20Indicators%20%E2%80%94%20Measured%2C%20Not%20Assumed&descAlignY=55&descSize=14" width="100%"/>
+<img src="img/banner.svg" alt="IoT Botnet Indicators — Evaluating Blockchain Name-Resolution and Victim-Relay Indicators for IoT Botnet Detection" width="100%"/>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=19&pause=1000&color=1F4E79&center=true&vCenter=true&width=900&height=50&lines=Zeek+logs+%E2%86%92+300+s+device+windows+%E2%86%92+16+features+%E2%86%92+7+transparent+rules;Missing+%3D+null%2C+never+0+%7C+Coverage-gated+verdicts+%7C+Local-only)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&pause=1200&color=1F4E79&center=true&vCenter=true&width=720&height=45&lines=Can+today's+logs+even+see+blockchain+C2%3F;Unknown+is+stored+as+unknown+%E2%80%94+never+as+zero;Measured+honestly+on+real+IoT-23+traffic)](https://git.io/typing-svg)
 
 <br/>
 
@@ -14,7 +14,7 @@
 [![SQLite](https://img.shields.io/badge/SQLite-local-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 
 [![Tests](https://img.shields.io/badge/Tests-825%20passing-success?style=for-the-badge)](tests/)
-[![Paper](https://img.shields.io/badge/IEEE%20Paper-Submitted%20%C2%B7%20Under%20Review-orange?style=for-the-badge)]()
+[![Paper](https://img.shields.io/badge/IEEE%20Paper-Read%20the%20PDF-orange?style=for-the-badge&logo=ieee&logoColor=white)](paper/IoT-Botnet-Indicators-Paper.pdf)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-yellow?style=for-the-badge)]()
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
@@ -28,7 +28,20 @@
 
 <br/>
 
-[🏗️ Architecture](#%EF%B8%8F-architecture) &nbsp;•&nbsp; [📊 Results](#-key-results) &nbsp;•&nbsp; [📸 Screenshots](#-screenshots) &nbsp;•&nbsp; [🚀 Quick Start](#-installation--setup) &nbsp;•&nbsp; [📄 Paper](#-publication) &nbsp;•&nbsp; [👥 Team](#-authors--contributors)
+[📄 Paper](#-research-paper) &nbsp;•&nbsp; [🏗️ Architecture](#%EF%B8%8F-architecture) &nbsp;•&nbsp; [📊 Results](#-key-results) &nbsp;•&nbsp; [📸 Screenshots](#-screenshots) &nbsp;•&nbsp; [🚀 Quick Start](#-installation--setup) &nbsp;•&nbsp; [👥 Team](#-authors--contributors)
+
+<br/>
+
+<table>
+<tr>
+<td align="center"><h2>16</h2><sub>device-window<br/>features</sub></td>
+<td align="center"><h2>7</h2><sub>transparent<br/>rules</sub></td>
+<td align="center"><h2>3,828</h2><sub>real IoT-23<br/>device windows</sub></td>
+<td align="center"><h2>12</h2><sub>IoT-23 captures<br/>reprocessed with Zeek</sub></td>
+<td align="center"><h2>825</h2><sub>automated<br/>tests</sub></td>
+<td align="center"><h2>0</h2><sub>outbound network<br/>calls</sub></td>
+</tr>
+</table>
 
 </div>
 
@@ -70,6 +83,52 @@ This project            →  Measure which logs can even see that behaviour, the
 </td>
 </tr>
 </table>
+
+---
+
+## 📄 Research Paper
+
+<div align="center">
+
+<a href="paper/IoT-Botnet-Indicators-Paper.pdf"><img src="img/paper-preview.jpg" alt="Paper preview" width="100%"/></a>
+
+### Evaluating Blockchain Name-Resolution and Victim-Relay Indicators for IoT Botnet Detection
+
+*Jaba Jasphin E T · S.P. Panimalar · Shivraj R · Ganji Muni Madhuri · R K Jaya Krisnaa*
+<br/>
+Saveetha Engineering College, Chennai · IEEE conference format · 8 pages · 4 figures · 4 tables · 17 references
+
+[![Read the paper](https://img.shields.io/badge/📄%20Read%20the%20paper-PDF-E63946?style=for-the-badge)](paper/IoT-Botnet-Indicators-Paper.pdf)
+[![Status](https://img.shields.io/badge/Status-Submitted%20%C2%B7%20Under%20Review-orange?style=for-the-badge)]()
+
+</div>
+
+> **Preprint.** This is the submitted version of a paper that is under peer review. It may change before publication.
+
+<details>
+<summary><b>📝 Abstract</b></summary>
+
+<br/>
+
+Internet of Things (IoT) botnets are usually detected through known command-and-control (C2) infrastructure, scanning behaviour or attack traffic. Threat-intelligence reports from 2026 describe families that resolve C2 addresses through blockchain name services and turn compromised devices into relays for other victims. Before asking whether such indicators help, we ask which telemetry can observe them and how a pipeline should record what it cannot measure. A per-source availability analysis shows that connection logs leave five of sixteen features undefined and two approximable only by proxies; a Zeek bundle regenerated from packet captures leaves only one, which needs plaintext inspection. A value no log can supply is stored as absent, and a group without measured values yields an insufficient-telemetry verdict; structural zeros still pass, and 368 of 735 C2-labelled windows were called benign. On 12 IoT-23 captures, scored on the device address each capture documents (3,828 windows), no logged host name matched a listed gateway in the 70 windows that carried one, 61 of them from a benign device, as the captures' age predicts. On a synthetic track the conventional base set already reaches the recall ceiling set by the generator's label noise, so at the 1% false-positive budget the experiment had almost no headroom and only demonstrates the evaluation protocol. The rules are not fit for alerting: on two benign devices they alerted on 36 of 61 and 85 of 147 windows. The learned models, checked post hoc there, raised 0 to 4 false alarms in 82 scorable windows of 208.
+
+</details>
+
+<details>
+<summary><b>🔖 Cite this work</b></summary>
+
+```bibtex
+@unpublished{jasphin2027iotbotnetindicators,
+  title  = {Evaluating Blockchain Name-Resolution and Victim-Relay Indicators
+            for IoT Botnet Detection},
+  author = {Jasphin, Jaba E. T. and Panimalar, S. P. and R, Shivraj and
+            Madhuri, Ganji Muni and Krisnaa, R. K. Jaya},
+  note   = {Submitted, under review},
+  year   = {2027}
+}
+```
+
+</details>
 
 ---
 
@@ -153,6 +212,21 @@ The question is posed as an **evaluation, not an assertion**: a null result is r
 *Logs → 300 s device windows → one detection engine with a shared rule table → review prototype (local) and research harness (offline)*
 
 </div>
+
+### 🔄 How one device window is judged
+
+```mermaid
+flowchart LR
+    A[📄 Authorised log<br/>conn · dns · http · ssl] --> B[⏱️ 300 s device window]
+    B --> C[🧮 16 features<br/>missing = null]
+    C --> D{🚦 Coverage gate<br/>any group blind?}
+    C --> E[⚖️ 7 rules vote]
+    E -->|a rule fired| F[🚨 Suspicious pattern<br/>needs analyst review]
+    E -->|nothing fired| D
+    D -->|yes| G[❔ INSUFFICIENT_TELEMETRY]
+    D -->|no| H[✅ Benign / no alert]
+    F --> I[🗂️ Evidence · severity · confidence<br/>→ triage queue]
+```
 
 ### 🧩 System Components
 
@@ -254,7 +328,8 @@ IoT-Botnet-Detection/
 ├── 📁 tests/              # 825 unit tests
 ├── 📁 docs/               # methodology, feature catalogue, data provenance, limitations
 ├── 📁 results/            # evaluation reports (JSON) and tables
-├── 📁 img/                # README figures and screenshots
+├── 📁 img/                # README banner, figures and screenshots
+├── 📁 paper/              # the research paper (PDF, under review)
 ├── 📄 requirements.txt · pyproject.toml · Dockerfile · docker-compose.yml
 └── 📄 README.md
 ```
@@ -328,14 +403,6 @@ python -m scripts.run_server            # http://127.0.0.1:8000
 - ❌ Never scans, probes or connects to any device; makes no outbound network calls
 - ❌ No live blockchain / RPC lookups, no relays, no malware execution
 - ⚠️ Datasets, captures and the product database are **not** in this repository (`data/` is git-ignored)
-
----
-
-## 📄 Publication
-
-**Evaluating Blockchain Name-Resolution and Victim-Relay Indicators for IoT Botnet Detection**
-*Jaba Jasphin E T, S.P. Panimalar, Shivraj R, Ganji Muni Madhuri, R K Jaya Krisnaa*
-Saveetha Engineering College, Chennai — IEEE-format conference paper, **submitted, under review**.
 
 ---
 
@@ -420,7 +487,7 @@ Released under the **MIT License** — see [LICENSE](LICENSE).
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=120&section=footer&animation=twinkling" width="100%"/>
+<img src="img/banner.svg" width="60%"/>
 
 **⭐ Star this repository if it helped your research!**
 
