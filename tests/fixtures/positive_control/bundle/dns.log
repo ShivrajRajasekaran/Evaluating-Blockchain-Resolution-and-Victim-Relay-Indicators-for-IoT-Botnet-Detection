@@ -1,0 +1,10 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	dns
+#open	2019-01-01-00-00-00
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	query	qtype_name	rcode_name	answers
+#types	time	string	addr	port	addr	port	enum	string	string	string	vector[string]
+1546300805.100000	CDNS000000000001	192.168.1.50	40001	192.168.1.1	53	udp	eth.llamarpc.com	A	NOERROR	198.51.100.20
+#close	2019-01-01-00-30-00

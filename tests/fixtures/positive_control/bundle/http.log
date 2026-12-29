@@ -1,0 +1,13 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	http
+#open	2019-01-01-00-00-00
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	trans_depth	method	host	uri	user_agent	status_code
+#types	time	string	addr	port	addr	port	count	string	string	string	string	count
+1546300840.300000	CHTTP00000000001	192.168.1.50	40003	203.0.113.10	80	1	GET	203.0.113.10	/nodes?key=fixture-only	-	200
+1546300860.300000	CHTTP00000000002	192.168.1.50	40005	192.168.1.1	5000	1	POST	192.168.1.1:5000	/upnp/control/WANIPConnection	-	200
+1546301120.300000	CHTTP00000000003	192.168.1.50	40007	192.168.1.1	5000	1	GET	192.168.1.1:5000	/rootDesc.xml	-	200
+1546301130.300000	CHTTP00000000004	192.168.1.50	40008	192.168.1.1	5000	1	POST	192.168.1.1:5000	/upnp/control/WANIPConn1	-	200
+#close	2019-01-01-00-30-00

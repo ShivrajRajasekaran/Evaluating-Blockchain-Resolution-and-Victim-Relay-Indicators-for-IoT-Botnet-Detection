@@ -106,3 +106,7 @@ scripts/update_paper_results.py
 diagrams/ieee/tables.md
 diagrams/ieee/references.md
 diagrams/ieee/equations.md
+
+# ---- exception: hand-written test fixtures (documentation-range addresses only)
+!tests/fixtures/**/*.log
+!tests/fixtures/**/*.log.labeled

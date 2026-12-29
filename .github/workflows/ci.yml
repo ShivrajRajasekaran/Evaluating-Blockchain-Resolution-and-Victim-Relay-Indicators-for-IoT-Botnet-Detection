@@ -109,4 +109,4 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install ruff
-      - run: ruff check src scripts tests
+      - run: ruff check --output-format=github src scripts tests
